@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1912">
+<title>Teavaro App | Order ahead &amp; earn Wings</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/sticker.jpg"><link rel="apple-touch-icon" href="img/sticker.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1912;--forest:#17281D;--moss:#23382A;--paper:#FBF7EE;--cream:#F4ECDC;--blush:#F3DCD6;--sun:#F2B705;--sun-d:#C99700;--dove:#E0457B;--txt:#1B2A20;--mut:#6B766D;--line:rgba(27,42,32,.12);--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--txt);background:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;background:radial-gradient(800px 500px at 50% 0,#2c4a34 0,transparent 70%),var(--ink)}
+.app{position:relative;width:100%;max-width:430px;height:100dvh;background:var(--paper);overflow:hidden}
+.cap{display:none}
+@media(min-width:600px){.stage{padding:28px 0 16px}.app{height:min(880px,calc(100vh - 80px));border-radius:38px;box-shadow:0 0 0 10px #060d09,0 40px 100px -20px rgba(0,0,0,.7)}.cap{display:block;color:rgba(244,236,220,.6);font-size:.74rem;margin-top:22px;text-align:center}.cap b{color:var(--sun);font-weight:600}}
+.scroll{position:absolute;inset:0 0 76px 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.pad{padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.08}
+em{font-style:italic}
+.eyebrow{font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--sun-d)}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 20px 6px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px;border-radius:50%}
+.brand b{font-family:var(--serif);font-weight:400;letter-spacing:.16em;font-size:1.05rem}
+.chipw{display:flex;align-items:center;gap:7px;background:var(--ink);color:var(--sun);border-radius:99px;padding:8px 14px;font-weight:800;font-size:.82rem}
+.chipw i{width:14px;height:14px;border-radius:50%;background:var(--sun);display:inline-block}
+/* home */
+.hello{padding:14px 20px 4px}.hello h1{font-size:2.15rem}.hello h1 em{color:var(--dove)}
+.hello p{color:var(--mut);font-size:.9rem;margin-top:6px}
+.wcard{margin:18px 20px 0;border-radius:26px;background:var(--forest);color:var(--cream);padding:22px;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.4),transparent 70%)}
+.wcard .tier{display:flex;justify-content:space-between;align-items:center;position:relative}
+.wcard .tier span{font-size:.64rem;letter-spacing:.2em;font-weight:800;text-transform:uppercase;color:var(--sun)}
+.wcard .num{font-family:var(--serif);font-size:3.6rem;font-weight:300;line-height:1;margin:10px 0 2px;position:relative}
+.wcard .num small{font-size:1rem;font-family:var(--sans);letter-spacing:.1em;margin-left:8px;color:rgba(244,236,220,.7)}
+.bar{height:8px;border-radius:99px;background:rgba(244,236,220,.15);margin:16px 0 10px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .6s}
+.wcard p{font-size:.82rem;color:rgba(244,236,220,.75);position:relative}
+.wcard .go{margin-top:16px;background:var(--sun);color:var(--ink);font-weight:800;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border-radius:99px;position:relative}
+.sec{padding:28px 20px 0}.sec h2{font-size:1.55rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h2 a{font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sun-d);cursor:pointer}
+.hs{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}.hs::-webkit-scrollbar{display:none}
+.fc{flex:0 0 66%;scroll-snap-align:start;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--cream);text-align:left}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(14,25,18,.85))}
+.fc div{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:var(--cream)}
+.fc small{font-size:.6rem;letter-spacing:.2em;font-weight:800;color:var(--sun);text-transform:uppercase}
+.fc b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.1;margin-top:3px}
+.sticker{position:absolute;z-index:3;top:12px;right:12px;background:var(--sun);color:var(--ink);font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;transform:rotate(6deg)}
+.banner{margin:26px 20px 0;border-radius:26px;overflow:hidden;position:relative;height:170px;text-align:left;width:calc(100% - 40px);display:block}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,25,18,.85),transparent 80%)}
+.banner div{position:absolute;left:20px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:2;color:var(--cream);max-width:60%}
+.banner h3{font-size:1.6rem}.banner h3 em{color:var(--sun)}.banner span{font-size:.78rem;margin-top:6px;color:rgba(244,236,220,.8)}
+.again{display:flex;gap:14px;align-items:center;background:var(--cream);border-radius:22px;padding:12px;width:100%;text-align:left}
+.again img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.again b{font-family:var(--serif);font-weight:400;font-size:1.1rem;display:block}.again span{font-size:.78rem;color:var(--mut)}
+.again .re{margin-left:auto;background:var(--ink);color:var(--cream);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-radius:99px}
+.promo{margin:22px 20px 0;border-radius:22px;background:var(--blush);padding:20px;display:flex;gap:14px;align-items:center}
+.promo b{font-family:var(--serif);font-weight:400;font-size:1.25rem;display:block;line-height:1.15}.promo span{font-size:.78rem;color:#6b5450}
+.promo i{font-style:normal;font-family:var(--serif);font-size:2.2rem;color:var(--dove);flex:0 0 auto;transform:rotate(-8deg)}
+.fine{font-size:.7rem;color:var(--mut);padding:22px 20px 34px;text-align:center;line-height:1.5}
+/* menu */
+.mh{padding:calc(env(safe-area-inset-top) + 18px) 20px 0}.mh h1{font-size:2rem}
+.search{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--cream);border-radius:99px;padding:0 18px}
+.search input{border:0;background:none;height:46px;width:100%;outline:none;font-size:.92rem}
+.cats{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:8px;overflow-x:auto;padding:14px 20px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:10px 18px;border-radius:99px;border:1px solid var(--line);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cat.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:4px 20px 10px}
+.pc{text-align:left;display:block;position:relative}
+.pc .im{border-radius:22px 22px 22px 22px;overflow:hidden;aspect-ratio:1/1.12;background:var(--cream);position:relative}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.pc:active img{transform:scale(1.04)}
+.pc .plus{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:800;font-size:1.3rem;display:grid;place-items:center;box-shadow:0 8px 16px -6px rgba(0,0,0,.4)}
+.pc b{font-family:var(--serif);font-weight:400;font-size:1.02rem;display:block;margin-top:10px;line-height:1.15}
+.pc span{font-size:.8rem;color:var(--mut);font-weight:600}
+.pc .st{position:absolute;left:10px;top:10px;background:var(--paper);border-radius:99px;font-size:.56rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;z-index:2}
+.gh{font-size:.64rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--sun-d);padding:20px 20px 10px}
+/* rewards */
+.rh{background:var(--forest);color:var(--cream);padding:calc(env(safe-area-inset-top) + 24px) 20px 30px;border-radius:0 0 34px 34px;text-align:center}
+.ring{width:190px;height:190px;margin:12px auto 6px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-family:var(--serif);font-weight:300;font-size:3.4rem;line-height:1}.ring span{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);font-weight:800;margin-top:4px}
+.rh h2{font-size:1.5rem;margin-top:8px}.rh p{font-size:.82rem;color:rgba(244,236,220,.7);margin-top:6px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 20px 0}
+.tier2{border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;font-size:.72rem;color:var(--mut)}
+.tier2 b{display:block;font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--txt)}.tier2.on{background:var(--ink);color:rgba(244,236,220,.7);border-color:var(--ink)}.tier2.on b{color:var(--sun)}
+.rw{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.rw .c{width:54px;height:54px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:0 0 auto}
+.rw.lock .c{background:var(--cream);color:var(--mut)}
+.rw b{font-family:var(--serif);font-weight:400;font-size:1.05rem;display:block}.rw span{font-size:.76rem;color:var(--mut)}
+.ways{display:grid;gap:10px}.way{display:flex;gap:14px;align-items:flex-start;font-size:.86rem;color:var(--mut)}.way i{font-style:normal;font-family:var(--serif);font-size:1.4rem;color:var(--dove);width:26px;flex:0 0 auto;line-height:1}.way b{color:var(--txt);display:block}
+.streak{display:flex;gap:8px;margin:12px 0 6px}.streak i{flex:1;height:34px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:800;color:var(--mut)}.streak i.on{background:var(--sun);color:var(--ink)}
+/* orders / profile */
+.oc{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;text-align:left;width:100%;display:block}
+.oc .r{display:flex;justify-content:space-between;align-items:baseline}.oc b{font-family:var(--serif);font-weight:400;font-size:1.05rem}.oc span{font-size:.76rem;color:var(--mut)}
+.pill{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--cream)}.pill.g{background:var(--sun)}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:15px 26px;border-radius:99px;font-weight:800;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.dark{background:var(--ink);color:var(--cream)}.btn.out{border:1px solid var(--line)}.btn.w{width:100%}.btn[disabled]{opacity:.4}
+.prof{display:flex;gap:14px;align-items:center;padding:calc(env(safe-area-inset-top) + 22px) 20px 8px}
+.av{width:58px;height:58px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem}
+.prof h1{font-size:1.7rem}.prof span{font-size:.8rem;color:var(--mut)}
+/* tab bar */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:76px;background:rgba(251,247,238,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--txt)}.tab.on svg{stroke:var(--txt)}.tab.on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--sun);margin-top:-1px}
+.bagbar{position:absolute;left:16px;right:16px;bottom:88px;z-index:9;background:var(--ink);color:var(--cream);border-radius:99px;padding:14px 22px;display:none;justify-content:space-between;align-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);font-weight:700;font-size:.86rem}
+.bagbar.on{display:flex}.bagbar b{color:var(--sun)}
+/* sheet */
+.sheet{position:absolute;inset:0;z-index:30;background:rgba(14,25,18,.55);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.panel{width:100%;max-height:93%;background:var(--paper);border-radius:30px 30px 0 0;overflow-y:auto;position:relative;animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}.bar i,.pc img{transition:none}}
+.x{position:absolute;top:14px;right:14px;z-index:4;width:38px;height:38px;border-radius:50%;background:rgba(251,247,238,.92);font-size:1.2rem;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.ph{height:250px;background:var(--cream);position:relative}.ph img{width:100%;height:100%;object-fit:cover}
+.pb{padding:22px 20px 24px}.pb h2{font-size:1.9rem}.pb .d{color:var(--mut);font-size:.9rem;margin:8px 0 4px}
+.og{margin-top:22px}.og h4{font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--sun-d);margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{padding:11px 16px;border-radius:99px;border:1px solid var(--line);font-size:.84rem;font-weight:600}.op small{color:var(--mut);font-weight:600}
+.op.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}.op.on small{color:var(--sun)}
+.foot{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center}
+.qty{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:99px;padding:4px}
+.qty button{width:34px;height:34px;border-radius:50%;background:var(--cream);font-weight:800;font-size:1.1rem}.qty b{min-width:18px;text-align:center}
+.foot .btn{flex:1}
+.line{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:62px;height:62px;border-radius:16px;object-fit:cover}.line div{flex:1}.line b{font-family:var(--serif);font-weight:400;font-size:1rem;display:block}.line span{font-size:.74rem;color:var(--mut);display:block}
+.line .qty{transform:scale(.85);transform-origin:right}
+.row{display:flex;justify-content:space-between;font-size:.9rem;padding:6px 0}.row.t{font-weight:800;font-size:1.05rem;padding-top:12px;border-top:1px dashed var(--line);margin-top:6px}.row.d{color:var(--dove);font-weight:700}
+select{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);font-size:.9rem}
+.note{font-size:.72rem;color:var(--mut);margin-top:10px;line-height:1.5}
+.pay{display:grid;gap:8px}.pay label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.9rem;font-weight:600;cursor:pointer}.pay input{accent-color:var(--ink)}
+/* tracking */
+.tk{background:var(--forest);color:var(--cream);padding:calc(env(safe-area-inset-top) + 30px) 24px 30px;border-radius:0 0 34px 34px;text-align:center}
+.tk .code{font-family:var(--serif);font-size:3.6rem;letter-spacing:.14em;color:var(--sun);font-weight:300;margin:6px 0}
+.steps{padding:26px 28px 6px}.stp{display:flex;gap:16px;padding-bottom:26px;position:relative}
+.stp::before{content:"";position:absolute;left:13px;top:28px;bottom:-2px;width:2px;background:var(--line)}.stp:last-child::before{display:none}
+.stp i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:800;background:var(--paper)}
+.stp.done i{background:var(--sun);border-color:var(--sun)}.stp.done::before{background:var(--sun)}
+.stp.now i{border-color:var(--sun);box-shadow:0 0 0 5px rgba(242,183,5,.25)}
+.stp b{display:block;font-family:var(--serif);font-weight:400;font-size:1.1rem}.stp span{font-size:.8rem;color:var(--mut)}
+.stp:not(.done):not(.now){opacity:.45}
+/* onboarding */
+.ob{position:absolute;inset:0;z-index:40;background:radial-gradient(500px 400px at 70% 10%,#2c4a34,transparent 70%),var(--ink);color:var(--cream);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 40px) 28px 30px}
+.ob.on{display:flex}
+.ob img{width:84px;height:84px;border-radius:50%}
+.ob h1{font-size:3rem;margin:34px 0 12px;font-weight:300}.ob h1 em{color:var(--sun)}
+.ob p{color:rgba(244,236,220,.72);font-size:.95rem;max-width:20em}
+.ob form{margin-top:auto;display:grid;gap:12px}
+.ob input{background:rgba(244,236,220,.08);border:1px solid rgba(244,236,220,.2);border-radius:16px;padding:16px;color:var(--cream)}.ob input::placeholder{color:rgba(244,236,220,.45)}
+.ob .skip{color:rgba(244,236,220,.7);font-size:.8rem;text-align:center;padding:8px}
+.toast{position:absolute;left:20px;right:20px;top:20px;z-index:60;background:var(--sun);color:var(--ink);font-weight:800;font-size:.86rem;padding:14px 18px;border-radius:18px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);display:none}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="app" id="app">
+  <div class="scroll" id="screen"></div>
+  <div class="bagbar" id="bagbar"></div>
+  <nav class="tabs" id="tabs" aria-label="App">
+    <button class="tab" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</button>
+    <button class="tab" data-t="menu"><svg viewBox="0 0 24 24"><path d="M5 8h13v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM18 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/></svg>Order</button>
+    <button class="tab" data-t="rewards"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Rewards</button>
+    <button class="tab" data-t="orders"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Me</button>
+  </nav>
+  <div class="sheet" id="sheet"></div>
+  <div class="ob" id="ob">
+    <img src="img/sticker.jpg" alt="Teavaro">
+    <h1>Sip. Earn. <em>Repeat.</em></h1>
+    <p>Order ahead from your nearest Teavaro, skip the queue and collect Wings with every cup.</p>
+    <form id="obf">
+      <input id="obn" placeholder="Your name" autocomplete="name" required>
+      <input id="obp" placeholder="Mobile number" inputmode="numeric" maxlength="10" autocomplete="tel">
+      <button class="btn sun w" type="submit">Join Teavaro Rewards</button>
+      <button class="skip" type="button" id="obs">Continue as guest</button>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<p class="cap"><b>Concept app by Kavimir</b> for Teavaro. Menu, prices, outlets and rewards rules are samples. No real payment is taken. Best on a phone.</p>
+</div>
+<script>
+const EMBED=new URLSearchParams(location.search).has('embed');
+const I='img/';
+const CATS=['Matcha','Hot chocolate','Frosteas','Café & bakes'];
+const P=[
+ {id:'mango',n:'Mango Matcha',c:'Matcha',p:289,i:'mango-matcha.jpg',pos:'50% 40%',d:'Smooth matcha over mango with black tapioca pearls.',st:'Upgraded'},
+ {id:'strawm',n:'Strawberry Matcha',c:'Matcha',p:299,i:'strawberry-matcha.jpg',pos:'50% 40%',d:'Matcha over strawberry milk with dark pearls.',st:'Upgraded'},
+ {id:'lav',n:'Lavender Matcha',c:'Matcha',p:299,i:'lavender-matcha.jpg',pos:'50% 40%',d:'Matcha over a lavender cloud with pearls.',st:'Upgraded'},
+ {id:'triple',n:'Triple Hot Chocolate',c:'Hot chocolate',p:329,i:'cocoa.jpg',pos:'50% 40%',d:'Three chocolates, heaped with shavings, in a pink cup.',st:'New'},
+ {id:'twix',n:'Twix & Toffee Hot Chocolate',c:'Hot chocolate',p:349,i:'twix.jpg',pos:'50% 50%',d:'Hot chocolate with toffee, biscuit crumb and cream.',st:'Winter'},
+ {id:'brownie',n:'Brownie Sundae Hot Chocolate',c:'Hot chocolate',p:369,i:'sundae.jpg',pos:'50% 50%',d:'Whipped cream, brownie pieces and a chocolate pour.',st:'Winter'},
+ {id:'mallow',n:'Marshmallow Hot Chocolate',c:'Hot chocolate',p:299,i:'hotchoc-xmas.jpg',pos:'50% 50%',d:'Classic hot chocolate with a pink marshmallow.',st:''},
+ {id:'strawhc',n:'Strawberry Hot Chocolate',c:'Hot chocolate',p:339,i:'strawberry-hotchoc.jpg',pos:'50% 50%',d:'Pink, creamy and finished with strawberry pieces.',st:'Seasonal'},
+ {id:'ghost',n:'Cookie Ghost Frostea',c:'Frosteas',p:349,i:'frostea-ghost.jpg',pos:'50% 50%',d:'Chocolate frostea with whipped cream and a cookie ghost.',st:'Seasonal'},
+ {id:'orange',n:'Orange Ghost Frostea',c:'Frosteas',p:329,i:'frostea-orange.jpg',pos:'50% 50%',d:'Bright orange frostea with cream, cookie and pearls.',st:'Seasonal'},
+ {id:'cookie',n:'Chocolate Chip Cookie',c:'Café & bakes',p:149,i:'cookie.jpg',pos:'50% 50%',d:'A thick cookie with melted chocolate.',st:'',bake:1},
+ {id:'dcookie',n:'Double Chocolate Cookie',c:'Café & bakes',p:159,i:'choc-cookie.jpg',pos:'50% 50%',d:'A dark chocolate cookie with a ghostly face.',st:'Seasonal',bake:1},
+ {id:'pancake',n:'Choco-pour Pancake',c:'Café & bakes',p:289,i:'pancake.jpg',pos:'50% 50%',d:'A warm pancake with ice cream and poured chocolate.',st:'',bake:1},
+ {id:'icedc',n:'Iced Coffee',c:'Café & bakes',p:219,i:'iced-coffee.jpg',pos:'50% 50%',d:'Coffee over ice, served in a glass.',st:''},
+ {id:'toastie',n:'Grilled Toastie',c:'Café & bakes',p:249,i:'toastie.jpg',pos:'50% 50%',d:'A grilled sandwich from the café table.',st:'',bake:1}
+];
+const ADD={
+ 'Matcha':[['Extra pearls',30],['Cream cheese foam',50],['Oat milk',40]],
+ 'Hot chocolate':[['Extra marshmallows',30],['Whipped cream',30],['Brownie bits',50]],
+ 'Frosteas':[['Extra pearls',30],['Extra cream',30]],
+ 'Café & bakes':[]
+};
+const OUT=[{id:'blr',n:'Bangalore',s:'Address to be confirmed'},{id:'noi',n:'Noida',s:'Address to be confirmed'}];
+const TIERS=[{n:'Sprout',min:0,b:'Wings on every order'},{n:'Brew',min:200,b:'Free birthday drink'},{n:'Gold',min:500,b:'Double Wings Tuesdays'}];
+const RWD=[
+ {id:'r1',n:'Free cookie',cost:100,test:p=>p.bake&&p.c==='Café & bakes'&&p.id!=='toastie'&&p.id!=='pancake',hint:'Add a cookie to your bag'},
+ {id:'r2',n:'Free hot chocolate or frostea',cost:200,test:p=>p.c==='Hot chocolate'||p.c==='Frosteas',hint:'Add a hot chocolate or frostea'},
+ {id:'r3',n:'Free matcha',cost:200,test:p=>p.c==='Matcha',hint:'Add a matcha'}
+];
+const KEY=EMBED?'tv_app_e':'tv_app',OK=EMBED?'tv_orders_e':'tv_orders';
+const money=n=>'₹'+n;
+const wingsFor=t=>Math.floor(t/10);
+let S=JSON.parse(localStorage.getItem(KEY)||'null');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const orders=()=>JSON.parse(localStorage.getItem(OK)||'[]');
+const saveOrders=o=>localStorage.setItem(OK,JSON.stringify(o));
+const pid=id=>P.find(p=>p.id===id);
+let tab='home',cat='Matcha',q='',cur=null;
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3200)}
+function tier(){let t=TIERS[0];TIERS.forEach(x=>{if(S.life>=x.min)t=x});return t}
+function nextTier(){return TIERS.find(x=>x.min>S.life)}
+function nextReward(){return RWD.map(r=>r.cost).sort((a,b)=>a-b).find(c=>c>S.wings)||null}
+function status(o){if(o.manual)return o.status;const s=(Date.now()-o.created)/1000;return s<8?0:s<22?1:2}
+function unit(l){const p=pid(l.id);return p.p+(l.size?40:0)+l.add.reduce((a,n)=>a+(ADD[p.c].find(x=>x[0]===n)||[0,0])[1],0)}
+function lineDesc(l){const p=pid(l.id);const a=[];if(p.c!=='Café & bakes'){a.push(l.size?'Large':'Regular');a.push(['Less sweet','Regular sweet','Extra sweet'][l.sw])}return a.concat(l.add).join(' · ')}
+function bagCount(){return S.bag.reduce((a,l)=>a+l.q,0)}
+function bagSub(){return S.bag.reduce((a,l)=>a+unit(l)*l.q,0)}
+/* ---------- screens ---------- */
+function home(){
+ const t=tier(),nt=nextTier(),nr=nextReward();
+ const pct=nr?Math.min(100,Math.round(S.wings/nr*100)):100;
+ const last=orders().slice(-1)[0];
+ const feat=P.filter(p=>p.st&&p.st!=='').slice(0,6);
+ return `<div class="top"><div class="brand"><img src="${I}sticker.jpg" alt=""><b>TEAVARO</b></div><div class="chipw"><i></i>${S.wings} Wings</div></div>
+ <div class="hello"><h1>Hello, <em>${S.user.name}.</em></h1><p>What are we pouring today?</p></div>
+ <div class="wcard"><div class="tier"><span>${t.n} member</span><span>${nt?nt.min-S.life+' to '+nt.n:'Top tier'}</span></div>
+  <div class="num">${S.wings}<small>WINGS</small></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <p>${nr?`${nr-S.wings} more Wings for your next reward.`:'You can claim every reward.'}</p>
+  <button class="go" data-act="tab" data-v="rewards">See rewards</button></div>
+ ${last?`<div class="sec"><h2>Order again</h2><button class="again" data-act="reorder" data-v="${last.id}"><img src="${I}${pid(last.items[0].id).i}" alt=""><div><b>${pid(last.items[0].id).n}${last.items.length>1?' + '+(last.items.length-1)+' more':''}</b><span>${money(last.total)} · ${OUT.find(o=>o.id===last.outlet).n}</span></div><span class="re">Reorder</span></button></div>`:''}
+ <div class="sec"><h2>Fresh on the menu <a data-act="tab" data-v="menu">See all</a></h2>
+  <div class="hs">${feat.map(p=>`<button class="fc" data-act="prod" data-v="${p.id}"><span class="sticker">${p.st}</span><img src="${I}${p.i}" style="object-position:${p.pos}" alt=""><div><small>${p.c}</small><b>${p.n}</b></div></button>`).join('')}</div></div>
+ <button class="banner" data-act="goCat" data-v="Matcha"><img src="${I}strawberry.jpg" alt=""><div><h3>Strawberry season is <em>back</em></h3><span>Fresh strawberries, poured into the cup.</span></div></button>
+ <div class="promo"><i>2×</i><div><b>Double Wings Tuesdays</b><span>For Gold members. Sample offer.</span></div></div>
+ <p class="fine">Concept app. Menu, prices and rewards rules are samples to be confirmed by Teavaro.</p>`;
+}
+function menu(){
+ const list=P.filter(p=>q?(p.n+p.d).toLowerCase().includes(q.toLowerCase()):p.c===cat);
+ return `<div class="mh"><h1>Order ahead</h1><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B766D" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search drinks and bakes" value="${q.replace(/"/g,'')}"></div></div>
+ <div class="cats">${CATS.map(c=>`<button class="cat ${!q&&c===cat?'on':''}" data-act="cat" data-v="${c}">${c}</button>`).join('')}</div>
+ <div class="gh">${q?'Results':cat}</div>
+ <div class="grid">${list.map(p=>`<button class="pc" data-act="prod" data-v="${p.id}"><div class="im">${p.st?`<span class="st">${p.st}</span>`:''}<img src="${I}${p.i}" style="object-position:${p.pos}" alt=""><span class="plus">+</span></div><b>${p.n}</b><span>${money(p.p)}</span></button>`).join('')||'<p class="fine">Nothing found.</p>'}</div>
+ <p class="fine">Sample prices. Final menu and prices will be set by Teavaro.</p>`;
+}
+function rewards(){
+ const t=tier(),nt=nextTier();
+ const base=t.min,top=nt?nt.min:t.min+1;
+ const pct=nt?Math.min(1,(S.life-base)/(top-base)):1;
+ const C=2*Math.PI*80;
+ const mo=orders().length;
+ return `<div class="rh"><span class="eyebrow" style="color:var(--sun)">${t.n} member</span>
+  <div class="ring"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="rgba(244,236,220,.15)" stroke-width="10"/><circle cx="95" cy="95" r="80" fill="none" stroke="#F2B705" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div><b>${S.wings}</b><span>Wings</span></div></div>
+  <h2>${nt?`${nt.min-S.life} Wings to ${nt.n}`:'You reached Gold'}</h2><p>Earn 1 Wing for every ₹10 you spend.</p></div>
+ <div class="tiers">${TIERS.map(x=>`<div class="tier2 ${x.n===t.n?'on':''}"><b>${x.n}</b>${x.min}+<br>${x.b}</div>`).join('')}</div>
+ <div class="sec"><h2>Your rewards</h2>${RWD.map(r=>`<div class="rw ${S.wings>=r.cost?'':'lock'}"><div class="c">${r.cost}</div><div><b>${r.n}</b><span>${S.wings>=r.cost?'Ready. Use it at checkout.':(r.cost-S.wings)+' Wings to go'}</span></div></div>`).join('')}</div>
+ <div class="sec"><h2>Your streak</h2><p class="note" style="margin:-6px 0 0">Order 5 times in a month for a 50 Wing bonus. Sample rule.</p>
+  <div class="streak">${[1,2,3,4,5].map(n=>`<i class="${n<=Math.min(mo,5)?'on':''}">${n}</i>`).join('')}</div></div>
+ <div class="sec"><h2>Ways to earn</h2><div class="ways">
+  <div class="way"><i>1</i><div><b>Order in the app</b>1 Wing for every ₹10.</div></div>
+  <div class="way"><i>2</i><div><b>Come back often</b>Five orders in a month earns a bonus.</div></div>
+  <div class="way"><i>3</i><div><b>Birthday and seasonal drinks</b>Brew members get a birthday pour.</div></div></div></div>
+ <p class="fine">Rewards rules are samples. Teavaro sets the real ones.</p>`;
+}
+function ordersScreen(){
+ const os=orders().slice().reverse();
+ const nm=S.user.name;
+ return `<div class="prof"><div class="av">${nm[0].toUpperCase()}</div><div><h1>${nm}</h1><span>${tier().n} member · ${S.wings} Wings${S.user.phone?' · '+S.user.phone.replace(/(\d{2})\d{6}(\d{2})/,'$1••••••$2'):''}</span></div></div>
+ <div class="sec"><h2>Orders</h2>${os.length?os.map(o=>{const s=status(o);return `<button class="oc" data-act="track" data-v="${o.id}"><div class="r"><b>${o.id}</b><span class="pill ${s<2?'g':''}">${['Received','Brewing','Ready'][s]}</span></div><span>${o.items.map(l=>pid(l.id).n+(l.q>1?' ×'+l.q:'')).join(', ')}</span><div class="r" style="margin-top:8px"><span>${OUT.find(x=>x.id===o.outlet).n}</span><b>${money(o.total)}</b></div></button>`}).join(''):'<p class="note">No orders yet. Your first one is a tap away.</p>'}</div>
+ <div class="sec"><h2>Demo tools</h2><div style="display:grid;gap:10px"><button class="btn out" data-act="addw">Add 100 Wings</button><a class="btn out" href="counter.html" target="_blank" rel="noopener">Open the counter screen</a><button class="btn out" data-act="reset">Reset demo</button></div><p class="note">The counter screen is what Teavaro staff would see. Orders placed here appear there on this browser.</p></div>`;
+}
+const screens={home,menu,rewards,orders:ordersScreen};
+function render(keepScroll){
+ const sc=$('screen'),y=sc.scrollTop;
+ sc.innerHTML=screens[tab]();
+ sc.scrollTop=keepScroll?y:0;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ const n=bagCount(),b=$('bagbar');
+ b.classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
+ b.innerHTML=n?`<span>View bag · ${n} item${n>1?'s':''}</span><b>${money(bagSub())}</b>`:'';
+ const qi=$('q');if(qi){qi.oninput=e=>{q=e.target.value;const p=qi.selectionStart;render(true);const n=$('q');n.focus();n.setSelectionRange(p,p)}}
+}
+/* ---------- sheets ---------- */
+function sheet(html){const s=$('sheet');s.innerHTML=`<div class="panel">${html}</div>`;s.classList.add('on');$('bagbar').classList.remove('on')}
+function closeSheet(){const s=$('sheet');s.classList.remove('on');s.innerHTML='';render(true)}
+function prodSheet(id){
+ const p=pid(id);cur={id,size:0,sw:1,add:[],q:1};
+ const drink=p.c!=='Café & bakes';
+ sheet(`<button class="x" data-act="close" aria-label="Close">×</button><div class="ph"><img src="${I}${p.i}" style="object-position:${p.pos}" alt=""></div>
+ <div class="pb"><span class="eyebrow">${p.c}</span><h2>${p.n}</h2><p class="d">${p.d}</p>
+ ${drink?`<div class="og"><h4>Size</h4><div class="ops" data-g="size"><button class="op on" data-v="0">Regular</button><button class="op" data-v="1">Large <small>+₹40</small></button></div></div>
+ <div class="og"><h4>Sweetness</h4><div class="ops" data-g="sw"><button class="op" data-v="0">Less</button><button class="op on" data-v="1">Regular</button><button class="op" data-v="2">Extra</button></div></div>`:''}
+ ${ADD[p.c].length?`<div class="og"><h4>Add-ons</h4><div class="ops" data-g="add">${ADD[p.c].map(a=>`<button class="op" data-v="${a[0]}">${a[0]} <small>+₹${a[1]}</small></button>`).join('')}</div></div>`:''}
+ </div><div class="foot"><div class="qty"><button data-act="pq" data-v="-1">−</button><b id="pqn">1</b><button data-act="pq" data-v="1">+</button></div><button class="btn sun" data-act="addbag" id="addb">Add · ${money(p.p)}</button></div>`);
+}
+function refreshProd(){const l={...cur};$('addb').textContent='Add · '+money(unit(l)*cur.q);$('pqn').textContent=cur.q}
+function bagSheet(){
+ if(!S.bag.length){closeSheet();return}
+ const sub=bagSub();
+ const elig=RWD.map(r=>{const m=S.bag.filter(l=>r.test(pid(l.id)));const disc=m.length?Math.min(...m.map(unit)):0;return {...r,disc,ok:S.wings>=r.cost&&disc>0}});
+ const use=S.use?elig.find(r=>r.id===S.use&&r.ok):null;
+ const disc=use?use.disc:0,total=sub-disc,earn=wingsFor(total);
+ sheet(`<button class="x" data-act="close" aria-label="Close">×</button><div class="pb" style="padding-top:26px"><h2>Your bag</h2>
+ ${S.bag.map((l,i)=>`<div class="line"><img src="${I}${pid(l.id).i}" style="object-position:${pid(l.id).pos}" alt=""><div><b>${pid(l.id).n}</b><span>${lineDesc(l)}</span><span><b style="font-family:var(--sans);font-weight:700;font-size:.86rem;color:var(--txt);display:inline">${money(unit(l)*l.q)}</b></span></div><div class="qty"><button data-act="bq" data-v="${i}|-1">−</button><b>${l.q}</b><button data-act="bq" data-v="${i}|1">+</button></div></div>`).join('')}
+ <div class="og"><h4>Pick up from</h4><select id="out">${OUT.map(o=>`<option value="${o.id}" ${o.id===S.outlet?'selected':''}>Teavaro ${o.n} · ${o.s}</option>`).join('')}</select>
+  <div style="height:10px"></div><select id="when"><option>As soon as possible (about 15 min)</option><option>In 30 minutes</option><option>In 45 minutes</option></select></div>
+ <div class="og"><h4>Use a reward</h4>${elig.map(r=>`<button class="rw ${r.ok?'':'lock'}" data-act="use" data-v="${r.id}" style="width:100%;text-align:left;${use&&use.id===r.id?'border-color:var(--ink);background:var(--cream)':''}" ${r.ok?'':'disabled'}><div class="c">${r.cost}</div><div><b>${r.n}</b><span>${S.wings<r.cost?(r.cost-S.wings)+' Wings to go':r.disc?(use&&use.id===r.id?'Applied · −'+money(r.disc):'Tap to apply · −'+money(r.disc)):r.hint}</span></div></button>`).join('')}</div>
+ <div class="og"><h4>Pay</h4><div class="pay"><label><input type="radio" name="pay" checked> UPI</label><label><input type="radio" name="pay"> Card</label><label><input type="radio" name="pay"> Pay at the counter</label></div><p class="note">Demo only. No payment is taken.</p></div>
+ <div class="og"><div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>${disc?`<div class="row d"><span>${use.n}</span><span>−${money(disc)}</span></div>`:''}<div class="row"><span>You will earn</span><span><b>${earn} Wings</b></span></div><div class="row t"><span>Total</span><span>${money(total)}</span></div></div></div>
+ <div class="foot"><button class="btn sun w" data-act="place">Place order · ${money(total)}</button></div>`);
+ $('out').onchange=e=>{S.outlet=e.target.value;save()};
+}
+function place(){
+ const sub=bagSub();
+ const elig=RWD.map(r=>{const m=S.bag.filter(l=>r.test(pid(l.id)));return {...r,disc:m.length?Math.min(...m.map(unit)):0}});
+ const use=S.use?elig.find(r=>r.id===S.use&&S.wings>=r.cost&&r.disc>0):null;
+ const disc=use?use.disc:0;
+ const id='TV'+Math.floor(1000+Math.random()*9000);
+ const o={id,items:S.bag.map(l=>({...l})),sub,disc,total:sub-disc,outlet:S.outlet,when:$('when')?$('when').value:'',created:Date.now(),manual:false,status:0,awarded:false,name:S.user.name,code:id.slice(2)};
+ const a=orders();a.push(o);saveOrders(a);
+ if(use){S.wings-=use.cost}
+ S.bag=[];S.use=null;save();
+ track(id);
+}
+function track(id){
+ const o=orders().find(x=>x.id===id);if(!o)return;
+ const s=status(o);
+ const st=[['Order received','We have your order.'],['Brewing','Our team is making your drinks.'],['Ready for pickup','Show your code at the counter.']];
+ sheet(`<button class="x" data-act="close" aria-label="Close">×</button><div class="tk"><span class="eyebrow" style="color:var(--sun)">Pickup code</span><div class="code">${o.code}</div><p style="font-size:.86rem;color:rgba(244,236,220,.75)">Teavaro ${OUT.find(x=>x.id===o.outlet).n} · ${o.when||'ASAP'}</p></div>
+ <div class="steps">${st.map((x,i)=>`<div class="stp ${i<s||s===2?'done':i===s?'now':''}"><i>${i<s||s===2?'✓':i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>
+ <div class="pb" style="padding-top:4px"><div class="row"><span>${o.items.map(l=>pid(l.id).n+(l.q>1?' ×'+l.q:'')).join(', ')}</span></div><div class="row t"><span>Total</span><span>${money(o.total)}</span></div>
+ <p class="note">${o.awarded?`You earned <b>${wingsFor(o.total)} Wings</b> for this order.`:`You will earn ${wingsFor(o.total)} Wings when your order is ready.`}</p></div>
+ <div class="foot"><button class="btn dark w" data-act="close">Done</button></div>`);
+ clearInterval(window.tkT);window.tkT=setInterval(()=>{if(!$('sheet').classList.contains('on')||!$('sheet').querySelector('.tk')){clearInterval(window.tkT);return}tick();const n=orders().find(x=>x.id===id);if(status(n)!==s||n.awarded!==o.awarded)track(id)},1500);
+}
+function tick(){
+ const a=orders();let ch=false;
+ a.forEach(o=>{if(status(o)===2&&!o.awarded){o.awarded=true;const w=wingsFor(o.total);S.wings+=w;S.life+=w;ch=true;
+  const mo=a.filter(x=>x.awarded).length;if(mo===5){S.wings+=50;S.life+=50;toast('Order ready! +'+w+' Wings and a 50 Wing streak bonus')}else toast('Order '+o.id+' is ready! +'+w+' Wings')}});
+ if(ch){saveOrders(a);save();if(!$('sheet').classList.contains('on'))render(true)}
+}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act],.tab,.op');if(!t)return;
+ if(t.classList.contains('tab')){tab=t.dataset.t;closeSheetQuiet();render();return}
+ if(t.classList.contains('op')){const g=t.parentElement.dataset.g,v=t.dataset.v;
+  if(g==='add'){t.classList.toggle('on');cur.add=[...t.parentElement.querySelectorAll('.op.on')].map(x=>x.dataset.v)}
+  else{t.parentElement.querySelectorAll('.op').forEach(x=>x.classList.toggle('on',x===t));cur[g]=+v}
+  refreshProd();return}
+ const a=t.dataset.act,v=t.dataset.v;
+ if(a==='tab'){tab=v;render()}
+ else if(a==='cat'){cat=v;q='';render()}
+ else if(a==='goCat'){tab='menu';cat=v;q='';render()}
+ else if(a==='prod')prodSheet(v);
+ else if(a==='close')closeSheet();
+ else if(a==='pq'){cur.q=Math.max(1,cur.q+ +v);refreshProd()}
+ else if(a==='addbag'){const same=S.bag.find(l=>l.id===cur.id&&l.size===cur.size&&l.sw===cur.sw&&l.add.slice().sort().join()===cur.add.slice().sort().join());
+  if(same)same.q+=cur.q;else S.bag.push({...cur,add:cur.add.slice()});save();closeSheet();toast(pid(cur.id).n+' added to your bag')}
+ else if(a==='bq'){const[i,d]=v.split('|');S.bag[+i].q+=+d;if(S.bag[+i].q<1)S.bag.splice(+i,1);save();bagSheet()}
+ else if(a==='use'){S.use=S.use===v?null:v;save();bagSheet()}
+ else if(a==='place')place();
+ else if(a==='track')track(v);
+ else if(a==='reorder'){const o=orders().find(x=>x.id===v);o.items.forEach(l=>S.bag.push({...l}));save();render();bagSheet()}
+ else if(a==='addw'){S.wings+=100;S.life+=100;save();render(true);toast('100 Wings added for the demo')}
+ else if(a==='reset'){localStorage.removeItem(KEY);localStorage.removeItem(OK);location.reload()}
+});
+$('bagbar').onclick=bagSheet;
+function closeSheetQuiet(){const s=$('sheet');s.classList.remove('on');s.innerHTML=''}
+/* ---------- start ---------- */
+function start(user){S={user,wings:80,life:80,bag:[],outlet:'blr',use:null};save();$('ob').classList.remove('on');render();toast('Welcome! 80 Wings added to your account.')}
+$('obf').onsubmit=e=>{e.preventDefault();start({name:$('obn').value.trim()||'Guest',phone:($('obp').value||'').replace(/\D/g,'')})};
+$('obs').onclick=()=>start({name:'Guest',phone:''});
+if(!S){if(EMBED)start({name:'Guest',phone:''});else $('ob').classList.add('on')}else render();
+setInterval(tick,2000);
+</script>
+</body>
+</html>

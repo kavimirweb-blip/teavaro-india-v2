@@ -3,497 +3,344 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teavaro | Global Brewhouse: bubble teas, fusion teas &amp; frosteas</title>
-<meta name="description" content="Teavaro Global Brewhouse. Bubble teas, fusion teas and frosteas, with cookies, cocoa and café plates. Bangalore and Noida.">
+<title>Teavaro | Global Brewhouse: bubble teas, hot chocolate &amp; frosteas</title>
+<meta name="description" content="Teavaro Global Brewhouse. Bubble teas, fusion teas, hot chocolate and frosteas. Order ahead in the Teavaro app and earn Wings. Bangalore and Noida.">
 <link rel="icon" href="img/sticker.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
 BRIEF
-Business: Teavaro Global Brewhouse, bubble teas / fusion teas / frosteas plus cookies, cocoa and cafe plates. Bangalore and Noida. 31K on Instagram.
-Personality: refined, warm, worldly.
-One idea: a brewhouse, a tea house where the whole world's teas are poured into one cup. The page is a tea-room menu card: deep brewhouse green, paper cream, their sunshine yellow used like a gold stamp.
-Direction: editorial serif (Fraunces, italic accent word) on an immersive dark hero with an arched window photo; cream and blush sections from their own photo palette.
-Signature moment: "Compose your cup" card that turns three choices into a printed order slip and sends it to their Instagram DM.
-Research: Chagee (dark, one statement, rounded product cards), Vahdam and TWG (deep green, gold, serif, arched category images), Boba Guys (short mission line, clean grid), Chaayos (product tiles on coloured squares, store photos, locator).
+Business: Teavaro Global Brewhouse. Bubble / fusion teas, matcha, hot chocolate, frosteas, cookies and cafe plates. Bangalore + Noida. 31K on Instagram.
+Personality: playful luxury, warm, worldly.
+One idea: a tea house where every tea in the world is poured into one cup. Deep brewhouse green + paper cream + blush, their yellow like a gold stamp, their pink dove as the playful note.
+Playful bits: tilted polaroids, a slow-turning "Sip Earn Repeat" stamp, flavour marquee, scrapbook feed. Luxe bits: Fraunces serif, hairline gold frames, dark green, restraint.
+Signature moment: the live Teavaro app inside a phone (order, track, earn Wings).
+Research: Chagee (dark, quiet), TWG + Vahdam (green, gold, serif, arched), Boba Guys (short mission), Chaayos (tiles, store photos), Starbucks (app: order ahead, Stars rewards).
 -->
 <style>
-:root{
-  --ink:#0E1912;--forest:#17281D;--moss:#23382A;
-  --paper:#FBF7EE;--cream:#F4ECDC;--blush:#F3DCD6;
-  --sun:#F2B705;--sun-d:#C99700;--dove:#E0457B;
-  --txt:#1B2A20;--mut:#5E6B60;--line:rgba(27,42,32,.14);
-  --lt:#F4ECDC;--ltm:rgba(244,236,220,.68);--ltl:rgba(244,236,220,.16);
-  --serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
-  --wrap:1240px;
-}
+:root{--ink:#0E1912;--forest:#17281D;--moss:#23382A;--paper:#FBF7EE;--cream:#F4ECDC;--blush:#F3DCD6;--sun:#F2B705;--sun-d:#B98A00;--dove:#E0457B;--txt:#1B2A20;--mut:#5E6B60;--line:rgba(27,42,32,.14);--lt:#F4ECDC;--ltm:rgba(244,236,220,.7);--ltl:rgba(244,236,220,.16);--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--wrap:1240px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--txt);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 .wrap{width:min(var(--wrap),100% - 48px);margin:0 auto}
-.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.light .eyebrow{color:var(--sun-d)}.dark .eyebrow{color:var(--sun)}
 h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.02}
 h1 em,h2 em,h3 em{font-style:italic;font-weight:300;color:var(--sun)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.light h2 em{color:var(--dove)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
 .btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#ffcb2e}
 .btn.line{border:1px solid var(--ltl);color:var(--lt)}.btn.line:hover{border-color:var(--lt)}
-.btn.dark{background:var(--ink);color:var(--lt)}.btn.dark:hover{background:var(--moss)}
-.btn.out{border:1px solid var(--txt);color:var(--txt)}.btn.out:hover{background:var(--txt);color:var(--paper)}
-.concept{background:var(--ink);color:var(--ltm);font-size:.72rem;text-align:center;padding:8px 16px;letter-spacing:.04em}
-.concept b{color:var(--sun);font-weight:600}
-
-/* header */
+.btn.dark{background:var(--ink);color:var(--lt)}.btn.out{border:1px solid var(--txt)}.btn.out:hover{background:var(--txt);color:var(--paper)}
+.concept{background:var(--ink);color:var(--ltm);font-size:.72rem;text-align:center;padding:8px 16px;letter-spacing:.04em}.concept b{color:var(--sun);font-weight:700}
 header{position:sticky;top:0;z-index:50;background:rgba(14,25,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ltl)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{display:flex;align-items:center;gap:14px;color:var(--lt)}
-.logo img{width:46px;height:46px;border-radius:50%}
-.logo span{font-family:var(--serif);font-size:1.45rem;letter-spacing:.18em;font-weight:400}
-.logo small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;color:var(--sun);margin-top:-2px}
-nav{display:flex;gap:34px}
-nav a{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ltm);transition:color .2s}
-nav a:hover{color:var(--sun)}
+.logo{display:flex;align-items:center;gap:14px;color:var(--lt)}.logo img{width:46px;height:46px;border-radius:50%}
+.logo span{font-family:var(--serif);font-size:1.45rem;letter-spacing:.18em;font-weight:400}.logo small{display:block;font-size:.58rem;letter-spacing:.3em;color:var(--sun);margin-top:-2px;font-weight:700}
+nav{display:flex;gap:30px}nav a{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ltm);transition:color .2s}nav a:hover{color:var(--sun)}
 .hbtn{padding:12px 24px;font-size:.72rem}
-.burger{display:none;width:44px;height:44px;color:var(--lt)}
-.burger i,.burger i::before{display:block;width:22px;height:1.5px;background:currentColor;position:relative;margin:auto}
-.burger i::before{content:"";position:absolute;top:-7px;left:0}
+.burger{display:none;width:44px;height:44px;color:var(--lt)}.burger i,.burger i::before{display:block;width:22px;height:1.5px;background:currentColor;position:relative;margin:auto}.burger i::before{content:"";position:absolute;top:-7px;left:0}
 .drawer{display:none}
-
 /* hero */
-.hero{background:radial-gradient(900px 600px at 78% 40%,#2c4a34 0,transparent 70%),var(--ink);color:var(--lt);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;min-height:calc(100vh - 150px);padding:56px 0 150px}
+.hero{background:radial-gradient(900px 600px at 78% 40%,#2c4a34 0,transparent 70%),var(--ink);color:var(--lt);position:relative;overflow:hidden;padding:0}
+.hero .wrap.in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;min-height:calc(100vh - 118px);padding:56px 0 72px}
 .hero h1{font-size:clamp(3.2rem,7vw,7rem);margin:26px 0 28px;word-spacing:.06em}
-.hero .lead{font-size:1.12rem;color:var(--ltm);max-width:30em;margin-bottom:40px}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .lead{font-size:1.12rem;color:var(--ltm);max-width:30em;margin-bottom:38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
 .arch{position:relative;justify-self:end;width:min(100%,470px)}
 .arch .frame{border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/5.2;border:1px solid rgba(242,183,5,.5);padding:10px}
 .arch .frame div{border-radius:999px 999px 16px 16px;overflow:hidden;height:100%}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.chip{position:absolute;background:var(--paper);color:var(--txt);border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);font-size:.78rem;line-height:1.35}
-.chip b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;letter-spacing:-.01em}
-.chip.a{left:-46px;bottom:70px}.chip.b{right:-14px;top:78px;background:var(--sun);color:var(--ink)}
-.facts{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--ltl);background:rgba(14,25,18,.6)}
-.hero .facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);min-height:0;padding:0;gap:0}
-.facts div{padding:26px 0;display:flex;flex-direction:column;gap:2px}
-.facts div+div{padding-left:32px;border-left:1px solid var(--ltl)}
-.facts b{font-family:var(--serif);font-weight:300;font-size:1.9rem;color:var(--sun)}
-.facts span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ltm)}
-
-/* sections */
+.arch .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.pol{position:absolute;background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7);width:150px;transition:transform .3s}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.pol span{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;font-size:.82rem;color:#444}
+.pol.a{left:-70px;bottom:36px;transform:rotate(-7deg)}.pol.b{right:-40px;top:96px;transform:rotate(6deg);width:132px}
+.pol:hover{transform:rotate(0) scale(1.04)}
+.stamp{position:absolute;right:-8px;bottom:-30px;width:130px;height:130px;z-index:3}
+.stamp svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp img{position:absolute;inset:34px;width:62px;height:62px;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.facts{border-top:1px solid var(--ltl);background:rgba(14,25,18,.6)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:24px 0;display:flex;flex-direction:column}.facts div+div{padding-left:32px;border-left:1px solid var(--ltl)}
+.facts b{font-family:var(--serif);font-weight:300;font-size:1.9rem;color:var(--sun)}.facts span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ltm)}
+/* marquee */
+.marq{background:var(--sun);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(14,25,18,.2)}
+.marq div{display:inline-flex;animation:mq 38s linear infinite}
+.marq span{font-family:var(--serif);font-style:italic;font-size:1.5rem;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+.marq span::after{content:"✦";font-style:normal;font-size:.9rem}
+@keyframes mq{to{transform:translateX(-50%)}}
 section{padding:128px 0}
 .sh{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:64px}
-.sh h2{font-size:clamp(2.4rem,4.8vw,4.4rem)}
-.sh p{color:var(--mut);max-width:34em;justify-self:end}
-.light .eyebrow{color:var(--sun-d)}.dark .eyebrow{color:var(--sun)}
-
-/* statement */
+.sh h2{font-size:clamp(2.4rem,4.8vw,4.4rem);margin-top:18px}.sh p{color:var(--mut);max-width:34em;justify-self:end}.dark .sh p{color:var(--ltm)}
 .statement{background:var(--paper);padding:140px 0}
 .statement p{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4vw,3.7rem);line-height:1.14;letter-spacing:-.02em;max-width:19em;margin:26px 0 0}
 .statement p em{color:var(--dove);font-style:italic}
-.statement .meta{display:flex;gap:56px;margin-top:56px;flex-wrap:wrap}
-.statement .meta div{max-width:16em;font-size:.92rem;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
-.statement .meta b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txt);margin-bottom:6px}
-
+.meta{display:flex;gap:56px;margin-top:56px;flex-wrap:wrap}.meta div{max-width:16em;font-size:.92rem;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}.meta b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txt);margin-bottom:6px}
 /* collection */
 .collection{background:var(--cream)}
-.cards{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px}
-.card{position:relative;border-radius:200px 200px 20px 20px;overflow:hidden;aspect-ratio:3/4.4;color:var(--lt);display:flex;align-items:flex-end}
-.card:nth-child(2){margin-top:56px}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover img{transform:scale(1.04)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,25,18,.86))}
-.card div{position:relative;z-index:2;padding:30px 30px 34px}
-.card small{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);font-weight:700}
-.card h3{font-size:2.2rem;margin:6px 0 8px}
-.card p{font-size:.9rem;color:var(--ltm)}
-
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;border-radius:200px 200px 20px 20px;overflow:hidden;aspect-ratio:3/4.6;color:var(--lt);display:flex;align-items:flex-end}
+.card:nth-child(even){margin-top:48px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,25,18,.88))}
+.card div{position:relative;z-index:2;padding:26px}.card small{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);font-weight:800}
+.card h3{font-size:1.9rem;margin:6px 0 6px}.card p{font-size:.85rem;color:var(--ltm)}
 /* menu */
 .menu{background:var(--paper)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
-.tab{padding:12px 26px;border-radius:999px;border:1px solid var(--line);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:.2s}
-.tab[aria-selected=true]{background:var(--ink);color:var(--lt);border-color:var(--ink)}
-.tab:hover{border-color:var(--ink)}
-.mgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
-.mphoto{border-radius:24px;overflow:hidden;aspect-ratio:1/1.05;background:var(--cream)}
-.mphoto img{width:100%;height:100%;object-fit:cover}
-.mlist{list-style:none}
-.mlist li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:26px 0;border-bottom:1px solid var(--line)}
-.mlist li:first-child{border-top:1px solid var(--line)}
-.mlist h3{font-size:1.6rem;font-weight:400;letter-spacing:-.01em}
-.mlist p{grid-column:1;color:var(--mut);font-size:.92rem}
-.mlist .tag{grid-row:1;grid-column:2;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--sun-d);align-self:center}
+.tab{padding:12px 26px;border-radius:999px;border:1px solid var(--line);font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:.2s}
+.tab[aria-selected=true]{background:var(--ink);color:var(--lt);border-color:var(--ink)}.tab:hover{border-color:var(--ink)}
+.mgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+.mphoto{border-radius:24px;overflow:hidden;aspect-ratio:1/1.1;background:var(--cream);position:sticky;top:110px}.mphoto img{width:100%;height:100%;object-fit:cover}
+.mlist{list-style:none}.mlist li{display:grid;grid-template-columns:72px 1fr auto;gap:2px 20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.mlist li:first-child{border-top:1px solid var(--line)}.mlist li:hover h3{color:var(--dove)}
+.mlist .th{grid-row:1/3;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--cream)}.mlist .th img{width:100%;height:100%;object-fit:cover}
+.mlist h3{font-size:1.4rem;font-weight:400;letter-spacing:-.01em;transition:color .2s}.mlist p{grid-column:2;color:var(--mut);font-size:.88rem;line-height:1.4}
+.mlist .pr{grid-row:1;grid-column:3;font-family:var(--serif);font-size:1.2rem}.mlist .tg{grid-row:2;grid-column:3;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--sun-d);text-align:right}
 .note{font-size:.78rem;color:var(--mut);margin-top:22px}
-
-/* builder */
-.build{background:var(--forest);color:var(--lt)}
-.build .sh p{color:var(--ltm)}
-.bgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
-.step{padding:28px 0;border-top:1px solid var(--ltl)}
-.step h4{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);margin-bottom:16px;display:flex;gap:14px;align-items:center}
-.step h4 i{font-style:normal;font-family:var(--serif);font-size:1.5rem;color:var(--lt);letter-spacing:0;font-weight:300}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opt{padding:13px 22px;border-radius:999px;border:1px solid var(--ltl);font-size:.9rem;color:var(--ltm);transition:.2s}
-.opt:hover{border-color:var(--lt);color:var(--lt)}
-.opt[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:700}
-.slip{background:var(--paper);color:var(--txt);border-radius:6px;padding:34px 34px 30px;position:sticky;top:104px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);
-  -webkit-mask:radial-gradient(circle 9px at 9px 100%,transparent 98%,#000) 0 0/18px 100% repeat-x;}
-.slip{-webkit-mask:none;mask:none}
-.slip::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 8px -1px,transparent 7px,var(--paper) 8px) 0 0/16px 8px repeat-x}
-.slip .top{display:flex;align-items:center;gap:14px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
-.slip .top img{width:48px;height:48px;border-radius:50%}
-.slip .top b{font-family:var(--serif);font-weight:400;font-size:1.3rem;letter-spacing:.14em;display:block;line-height:1.1}
-.slip .top span{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
-.slip dl{padding:22px 0;display:grid;gap:14px}
-.slip dl div{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
-.slip dt{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700}
-.slip dd{font-family:var(--serif);font-size:1.25rem;text-align:right}
-.slip .cup{font-family:var(--serif);font-size:1.7rem;line-height:1.1;padding:20px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-weight:300}
-.slip .cup em{color:var(--dove)}
-.slip .btn{width:100%;justify-content:center;margin-top:24px}
-.slip small{display:block;text-align:center;font-size:.72rem;color:var(--mut);margin-top:14px}
-
-/* season */
-.season{background:var(--ink);color:var(--lt)}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.sc{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.08}
-.sc img{width:100%;height:100%;object-fit:cover}
-.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,25,18,.85))}
-.sc div{position:absolute;left:0;right:0;bottom:0;padding:32px;z-index:2}
-.sc small{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--sun)}
-.sc h3{font-size:2.3rem;margin-top:6px}
-
-/* cafe */
-.cafe{background:var(--blush)}
-.cgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
-.cgrid figure{border-radius:20px;overflow:hidden;position:relative;min-height:320px}
-.cgrid figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.ctext{grid-column:2;grid-row:1;padding:20px 0 20px 40px;align-self:center}
-.ctext h2{font-size:clamp(2.4rem,4.4vw,4rem);margin:20px 0 22px}
-.ctext h2 em{color:var(--dove)}
-.ctext p{color:#5a4a47;max-width:28em;margin-bottom:28px}
-.cafe .eyebrow{color:var(--dove)}
-.cgrid .big{grid-column:1;grid-row:1/3;min-height:560px}
-.cgrid .s1{grid-column:2;grid-row:2;min-height:300px}
-.cgrid .row3{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cgrid .row3 figure{min-height:300px}
-
-/* locations */
+/* app */
+.app{background:var(--forest);color:var(--lt);position:relative;overflow:hidden}
+.app::before{content:"";position:absolute;left:-200px;top:20%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.12),transparent 65%)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative}
+.app h2{font-size:clamp(2.6rem,5vw,4.8rem);margin:18px 0 22px}.app .lead{color:var(--ltm);max-width:30em;margin-bottom:34px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-bottom:40px}
+.feats div{border-top:1px solid var(--ltl);padding-top:14px}.feats b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:4px}.feats span{font-size:.86rem;color:var(--ltm)}
+.phonewrap{display:flex;justify-content:center;position:relative}
+.phone{width:324px;height:664px;border-radius:50px;background:#050b07;padding:10px;box-shadow:0 50px 100px -30px rgba(0,0,0,.8),0 0 0 2px rgba(244,236,220,.18);position:relative;transform:rotate(3deg);transition:transform .5s}
+.phone:hover{transform:rotate(0)}
+.phone .scr{width:304px;height:644px;border-radius:40px;overflow:hidden;background:var(--paper);position:relative}
+.phone iframe{width:390px;height:826px;border:0;transform:scale(.78);transform-origin:0 0}
+.phone::before{content:"";position:absolute;left:50%;top:18px;width:84px;height:22px;background:#050b07;border-radius:99px;transform:translateX(-50%);z-index:3}
+.float{position:absolute;background:var(--sun);color:var(--ink);font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:99px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+.float.a{left:2%;top:18%;transform:rotate(-8deg)}.float.b{right:0;bottom:16%;transform:rotate(6deg);background:var(--paper)}
+/* rewards */
+.rewards{background:var(--cream)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tc{border-radius:26px;padding:34px;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;min-height:340px;position:relative;overflow:hidden}
+.tc.g{background:var(--ink);color:var(--lt);border-color:var(--ink)}.tc.m{background:var(--sun);border-color:var(--sun)}
+.tc small{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;opacity:.7}
+.tc h3{font-size:3rem;margin:10px 0 4px;font-weight:300}.tc .n{font-family:var(--serif);font-size:1.1rem;opacity:.8}
+.tc ul{list-style:none;margin-top:auto;display:grid;gap:10px;font-size:.92rem;padding-top:26px}.tc li{padding-top:10px;border-top:1px solid rgba(127,127,127,.3)}
+.tc.g h3{color:var(--sun)}
+.earn{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.earn div{border-radius:20px;background:var(--blush);padding:24px}.earn i{font-style:normal;font-family:var(--serif);font-size:2.2rem;color:var(--dove);display:block;line-height:1}.earn b{display:block;margin:10px 0 4px;font-family:var(--serif);font-weight:400;font-size:1.15rem}.earn span{font-size:.84rem;color:#6b5450}
+/* hot chocolate mosaic */
+.hc{background:var(--blush)}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:92px;gap:16px}
+.mosaic figure{border-radius:20px;overflow:hidden;position:relative}.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.mosaic figure:hover img{transform:scale(1.05)}
+.mosaic figcaption{position:absolute;left:14px;bottom:14px;background:var(--paper);border-radius:99px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px}
+.m1{grid-column:1/6;grid-row:1/6}.m2{grid-column:6/10;grid-row:1/4}.m3{grid-column:10/13;grid-row:1/6}.m4{grid-column:6/10;grid-row:4/6}.m5{grid-column:1/5;grid-row:6/9}.m6{grid-column:5/13;grid-row:6/9}
+.hc .head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}.hc h2{font-size:clamp(2.4rem,4.8vw,4.4rem);margin-top:18px}.hc p{color:#6b5450;max-width:30em;justify-self:end}.hc .eyebrow{color:var(--dove)}
+/* feed */
+.feed{background:var(--paper)}
+.scrap{columns:4;column-gap:18px}
+.scrap a{display:block;margin-bottom:18px;break-inside:avoid;background:#fff;padding:8px;border-radius:6px;box-shadow:0 14px 30px -18px rgba(0,0,0,.4);transition:transform .3s}
+.scrap a:nth-child(odd){transform:rotate(-1.4deg)}.scrap a:nth-child(even){transform:rotate(1.2deg)}.scrap a:hover{transform:rotate(0) scale(1.03);z-index:2;position:relative}
+.scrap img{width:100%;border-radius:3px}
+.fh{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}.fh h2{font-size:clamp(2.2rem,4vw,3.6rem);margin-top:18px}
+/* stores */
 .loc{background:var(--cream)}
 .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.lc{background:var(--paper);border-radius:20px;padding:36px;display:flex;flex-direction:column;min-height:300px;border:1px solid var(--line)}
-.lc small{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--sun-d)}
-.lc h3{font-size:2.6rem;margin:10px 0 12px;font-weight:300}
-.lc p{color:var(--mut);font-size:.92rem;margin-bottom:auto}
-.lc a{margin-top:28px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--txt);align-self:flex-start;padding-bottom:4px}
+.lc{background:var(--paper);border-radius:22px;padding:36px;display:flex;flex-direction:column;min-height:300px;border:1px solid var(--line)}
+.lc small{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--sun-d)}.lc h3{font-size:2.6rem;margin:10px 0 12px}.lc p{color:var(--mut);font-size:.92rem;margin-bottom:auto}
+.lc a{margin-top:28px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--txt);align-self:flex-start;padding-bottom:4px}
 .lc.d{background:var(--ink);color:var(--lt);border-color:var(--ink)}.lc.d p{color:var(--ltm)}.lc.d a{border-color:var(--sun);color:var(--sun)}
-
-/* insta */
-.insta{background:var(--paper);padding:110px 0}
-.irow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:44px}
-.irow a{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative}
-.irow img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.irow a:hover img{transform:scale(1.06)}
-.ihead{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
-.ihead h2{font-size:clamp(2.2rem,4vw,3.6rem)}
-.ihead h2 em{color:var(--dove)}
-
-/* footer */
-footer{background:var(--ink);color:var(--lt);padding:96px 0 40px;position:relative;overflow:hidden}
+footer{background:var(--ink);color:var(--lt);padding:96px 0 40px;overflow:hidden}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px}
-.fgrid h5{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);margin-bottom:18px}
-.fgrid a,.fgrid p{display:block;color:var(--ltm);font-size:.92rem;margin-bottom:10px}
-.fgrid a:hover{color:var(--lt)}
-.fbrand{display:flex;gap:16px;align-items:center;margin-bottom:18px}
-.fbrand img{width:64px;height:64px;border-radius:50%}
-.fbrand b{font-family:var(--serif);font-weight:400;font-size:1.9rem;letter-spacing:.16em}
+.fgrid h5{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);margin-bottom:18px}.fgrid a,.fgrid p{display:block;color:var(--ltm);font-size:.92rem;margin-bottom:10px}.fgrid a:hover{color:var(--lt)}
+.fbrand{display:flex;gap:16px;align-items:center;margin-bottom:18px}.fbrand img{width:64px;height:64px;border-radius:50%}.fbrand b{font-family:var(--serif);font-weight:400;font-size:1.9rem;letter-spacing:.16em}
 .mark{font-family:var(--serif);font-weight:300;font-size:clamp(4rem,18.5vw,19rem);letter-spacing:.06em;line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(244,236,220,.16);text-align:center;margin:72px 0 0;user-select:none}
-.legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--ltl);padding-top:26px;margin-top:40px;font-size:.78rem;color:var(--ltm)}
-.legal b{color:var(--sun);font-weight:600}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card img,.irow img{transition:none}}
-
-/* tablet and phone */
+.legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--ltl);padding-top:26px;margin-top:40px;font-size:.78rem;color:var(--ltm)}.legal b{color:var(--sun)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.stamp svg,.marq div{animation:none}.card img,.mosaic img{transition:none}}
 @media (max-width:1040px){
-  nav{display:none}.burger{display:block}.hbtn{display:none}
-  .drawer.open{display:flex;flex-direction:column;position:fixed;inset:76px 0 0;background:var(--ink);padding:32px 24px;gap:4px;z-index:49}
-  .drawer a{font-family:var(--serif);font-size:2rem;color:var(--lt);padding:14px 0;border-bottom:1px solid var(--ltl)}
-  .hero .wrap{grid-template-columns:1fr;gap:48px;padding:48px 0 64px;min-height:0}
-  .facts{position:relative}
-  .arch{justify-self:center;width:min(100%,400px)}
-  .chip.a{left:-8px}.chip.b{right:-8px}
-  .sh{grid-template-columns:1fr;gap:20px}.sh p{justify-self:start}
-  .cards{grid-template-columns:1fr 1fr}.card:nth-child(2){margin-top:0}.card:first-child{grid-column:1/3;aspect-ratio:4/3;border-radius:200px 200px 20px 20px}
-  .mgrid,.bgrid{grid-template-columns:1fr;gap:40px}.slip{position:relative;top:0}
-  .lgrid{grid-template-columns:1fr}
-  .irow{grid-template-columns:repeat(3,1fr)}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .cgrid{grid-template-columns:1fr}.ctext{grid-column:1;padding:20px 0}.cgrid .big{grid-column:1;grid-row:auto;min-height:420px}.cgrid .s1{grid-column:1;grid-row:auto}.cgrid .row3{grid-column:1}
-  section{padding:88px 0}.statement{padding:96px 0}
+ nav{display:none}.burger{display:block}.hbtn{display:none}
+ .drawer.open{display:flex;flex-direction:column;position:fixed;inset:76px 0 0;background:var(--ink);padding:32px 24px;z-index:49}
+ .drawer a{font-family:var(--serif);font-size:2rem;color:var(--lt);padding:14px 0;border-bottom:1px solid var(--ltl)}
+ .hero .wrap.in{grid-template-columns:1fr;gap:56px;padding:48px 0 70px;min-height:0}.arch{justify-self:center;width:min(100%,400px)}
+ .pol.a{left:-24px}.pol.b{right:-20px}
+ .sh,.hc .head{grid-template-columns:1fr;gap:20px}.sh p,.hc p{justify-self:start}
+ .cards{grid-template-columns:1fr 1fr}.card:nth-child(even){margin-top:0}
+ .mgrid,.agrid{grid-template-columns:1fr;gap:48px}.mphoto{position:relative;top:0;aspect-ratio:1/.8}
+ .rgrid,.lgrid{grid-template-columns:1fr}.earn{grid-template-columns:1fr 1fr}
+ .scrap{columns:3}.fgrid{grid-template-columns:1fr 1fr}
+ .mosaic{grid-auto-rows:70px}
+ section{padding:88px 0}.statement{padding:96px 0}
 }
 @media (max-width:640px){
-  .wrap{width:calc(100% - 40px)}
-  .logo span{font-size:1.2rem}.logo img{width:40px;height:40px}
-  .hero h1{font-size:clamp(2.9rem,14vw,4rem)}
-  .hero .facts .wrap{grid-template-columns:1fr}.facts div{padding:14px 0;flex-direction:row;justify-content:space-between;align-items:baseline}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--ltl)}
-  .hero .wrap{padding-bottom:56px}
-  .chip{padding:10px 14px}.chip.a{bottom:40px}.chip.b{top:50px}
-  .cards{grid-template-columns:1fr}.card:first-child{grid-column:1;aspect-ratio:3/4.2}
-  .sgrid,.cgrid .row3{grid-template-columns:1fr}
-  .statement .meta{gap:28px}
-  .fgrid{grid-template-columns:1fr}
-  .slip{padding:26px 22px}
-  .legal{flex-direction:column}
-  .irow{grid-template-columns:repeat(2,1fr)}
+ .wrap{width:calc(100% - 40px)}.logo span{font-size:1.2rem}.logo img{width:40px;height:40px}
+ .hero h1{font-size:clamp(2.9rem,14vw,4rem)}
+ .facts .wrap{grid-template-columns:1fr}.facts div{padding:14px 0;flex-direction:row;justify-content:space-between;align-items:baseline}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--ltl)}
+ .pol{width:112px}.pol.b{width:104px;top:70px}.stamp{width:100px;height:100px;bottom:-24px}.stamp img{inset:26px;width:48px;height:48px}
+ .cards{grid-template-columns:1fr}.card{aspect-ratio:3/4}
+ .mlist li{grid-template-columns:60px 1fr auto;gap:2px 14px}.mlist .th{width:60px;height:60px}.mlist h3{font-size:1.2rem}
+ .feats{grid-template-columns:1fr}.earn{grid-template-columns:1fr}
+ .float.a{left:-4px}.float.b{right:-4px}
+ .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.mosaic figure{grid-column:auto!important;grid-row:auto!important}.m1{grid-column:1/3!important;grid-row:span 2!important}.m6{grid-column:1/3!important}
+ .scrap{columns:2;column-gap:12px}.scrap a{margin-bottom:12px}
+ .fgrid{grid-template-columns:1fr}.legal{flex-direction:column}
+ .meta{gap:28px}
 }
 </style>
 </head>
 <body>
-<div class="concept"><b>Concept website</b> made by Kavimir for Teavaro using their own Instagram photos. Menu, prices and addresses are samples to be confirmed.</div>
-
+<div class="concept"><b>Concept website and app</b> made by Kavimir for Teavaro using their own Instagram photos. Menu, prices, rewards rules and addresses are samples to be confirmed.</div>
 <header>
-  <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Teavaro home"><img src="img/sticker.jpg" alt=""><div><span>TEAVARO</span><small>GLOBAL BREWHOUSE</small></div></a>
-    <nav aria-label="Main">
-      <a href="#collection">Collection</a><a href="#menu">Menu</a><a href="#build">Compose</a><a href="#cafe">Café</a><a href="#stores">Stores</a>
-    </nav>
-    <a class="btn sun hbtn" href="https://ig.me/m/teavaroindia" target="_blank" rel="noopener">Order on Instagram</a>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
-  </div>
+ <div class="wrap bar">
+  <a class="logo" href="#top"><img src="img/sticker.jpg" alt=""><div><span>TEAVARO</span><small>GLOBAL BREWHOUSE</small></div></a>
+  <nav aria-label="Main"><a href="#collection">Collection</a><a href="#menu">Menu</a><a href="#app">App</a><a href="#rewards">Rewards</a><a href="#feed">Feed</a><a href="#stores">Stores</a></nav>
+  <a class="btn sun hbtn" href="app.html">Order in the app</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
+ </div>
 </header>
-<div class="drawer" id="drawer">
-  <a href="#collection">Collection</a><a href="#menu">Menu</a><a href="#build">Compose</a><a href="#cafe">Café</a><a href="#stores">Stores</a>
-  <a href="https://ig.me/m/teavaroindia" style="color:var(--sun)">Order on Instagram</a>
-</div>
-
+<div class="drawer" id="drawer"><a href="#collection">Collection</a><a href="#menu">Menu</a><a href="#app">App</a><a href="#rewards">Rewards</a><a href="#feed">Feed</a><a href="#stores">Stores</a><a href="app.html" style="color:var(--sun)">Order in the app</a></div>
 <main id="top">
-<!-- HERO -->
-<section class="hero" style="padding:0">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow" style="color:var(--sun)">Bubble · Fusion · Frostea</div>
-      <h1>A brewhouse for tea from <em>everywhere.</em></h1>
-      <p class="lead">Bubble teas, fusion teas and frosteas, with cookies, cocoa and café plates to sit beside them. Poured in Bangalore and Noida.</p>
-      <div class="cta">
-        <a class="btn sun" href="#build">Compose your cup</a>
-        <a class="btn line" href="#menu">See the menu</a>
-      </div>
-    </div>
-    <div class="arch">
-      <div class="frame"><div><img src="img/matcha-diya.jpg" alt="Layered matcha with tapioca pearls beside a lit diya and marigolds"></div></div>
-      <div class="chip a"><b>Matcha with pearls</b>The Diwali pour</div>
-      <div class="chip b"><b>New:</b>Bangalore &amp; Noida</div>
-    </div>
+<section class="hero dark">
+ <div class="wrap in">
+  <div>
+   <div class="eyebrow">Bubble · Matcha · Hot chocolate</div>
+   <h1>A brewhouse for tea from <em>everywhere.</em></h1>
+   <p class="lead">Bubble teas, fusion teas, hot chocolate and frosteas, with cookies and café plates to sit beside them. Order ahead in the app and collect Wings with every cup.</p>
+   <div class="cta"><a class="btn sun" href="app.html">Order in the app</a><a class="btn line" href="#menu">See the menu</a></div>
   </div>
-  <div class="facts"><div class="wrap">
-    <div><b>31.3K</b><span>Follow on Instagram</span></div>
-    <div><b>2 cities</b><span>Bangalore · Noida</span></div>
-    <div><b>3 styles</b><span>Bubble · Fusion · Frostea</span></div>
-  </div></div>
+  <div class="arch">
+   <div class="frame"><div><img src="img/matcha-diya.jpg" alt="Layered matcha with tapioca pearls beside a lit diya and marigolds"></div></div>
+   <div class="pol a"><img src="img/frostea-ghost.jpg" alt="Cookie ghost frostea"><span>Cookie ghost</span></div>
+   <div class="pol b"><img src="img/sundae.jpg" alt="Brownie sundae hot chocolate"><span>Brownie sundae</span></div>
+   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 130 130"><defs><path id="c" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><circle cx="65" cy="65" r="63" fill="#F2B705"/><text font-family="Manrope" font-weight="800" font-size="11.5" letter-spacing="3.4" fill="#0E1912"><textPath href="#c">SIP · EARN · REPEAT · SIP · EARN · REPEAT ·</textPath></text></svg><img src="img/sticker.jpg" alt=""></div>
+  </div>
+ </div>
+ <div class="facts"><div class="wrap"><div><b>31.3K</b><span>Follow on Instagram</span></div><div><b>2 cities</b><span>Bangalore · Noida</span></div><div><b>New: the app</b><span>Order ahead · earn Wings</span></div></div></div>
 </section>
+<div class="marq" aria-hidden="true"><div>
+ <span>Mango Matcha</span><span>Triple Hot Chocolate</span><span>Cookie Ghost Frostea</span><span>Strawberry Matcha</span><span>Twix &amp; Toffee Hot Chocolate</span><span>Lavender Matcha</span><span>Brownie Sundae Hot Chocolate</span><span>Orange Ghost Frostea</span>
+ <span>Mango Matcha</span><span>Triple Hot Chocolate</span><span>Cookie Ghost Frostea</span><span>Strawberry Matcha</span><span>Twix &amp; Toffee Hot Chocolate</span><span>Lavender Matcha</span><span>Brownie Sundae Hot Chocolate</span><span>Orange Ghost Frostea</span>
+</div></div>
 
-<!-- STATEMENT -->
-<section class="statement light">
-  <div class="wrap rv">
-    <div class="eyebrow">The idea</div>
-    <p>Tea has a hundred homes. We keep them all under one roof and pour them into <em>one cup,</em> yours.</p>
-    <div class="meta">
-      <div><b>Bubble teas</b>Milk and fruit teas with tapioca pearls and toppings.</div>
-      <div><b>Fusion teas</b>Teas mixed across cultures, made to order.</div>
-      <div><b>Frosteas</b>Thick, cold, topped and finished like a dessert.</div>
-    </div>
-  </div>
-</section>
+<section class="statement light"><div class="wrap rv">
+ <div class="eyebrow">The idea</div>
+ <p>Tea has a hundred homes. We keep them all under one roof and pour them into <em>one cup,</em> yours.</p>
+ <div class="meta"><div><b>Bubble teas</b>Matcha and milk teas with pearls and toppings.</div><div><b>Hot chocolate</b>Thick, heaped and served in a pink cup.</div><div><b>Frosteas</b>Cold, creamy and topped like a dessert.</div></div>
+</div></section>
 
-<!-- COLLECTION -->
-<section class="collection light" id="collection">
-  <div class="wrap">
-    <div class="sh rv"><div><div class="eyebrow">The collection</div><h2 style="margin-top:18px">Three ways <em style="color:var(--dove)">to pour.</em></h2></div>
-      <p>Everything on the page comes from Teavaro's own photos. Pick a style and see how it is served.</p></div>
-    <div class="cards">
-      <a class="card rv" href="#menu" data-go="bubble"><img src="img/matcha-diya.jpg" alt="Matcha bubble tea" style="object-position:50% 55%"><div><small>01</small><h3>Bubble teas</h3><p>Matcha, milk teas and fruit teas with pearls.</p></div></a>
-      <a class="card rv" href="#menu" data-go="frostea"><img src="img/halloween.jpg" alt="Halloween frosteas topped with cookies" style="object-position:50% 40%"><div><small>02</small><h3>Frosteas</h3><p>Cold, creamy and topped like a dessert.</p></div></a>
-      <a class="card rv" href="#menu" data-go="cafe"><img src="img/iced-coffee.jpg" alt="Iced coffee on terrazzo"><div><small>03</small><h3>Café &amp; bakes</h3><p>Coffee, cocoa, cookies and plates.</p></div></a>
-    </div>
-  </div>
-</section>
+<section class="collection light" id="collection"><div class="wrap">
+ <div class="sh rv"><div><div class="eyebrow">The collection</div><h2>Four ways <em>to pour.</em></h2></div><p>Every photo on this page comes from Teavaro's own feed. Pick a style and see how it is served.</p></div>
+ <div class="cards">
+  <a class="card rv" href="#menu" data-go="matcha"><img src="img/matcha-diya.jpg" alt="Matcha" style="object-position:50% 55%"><div><small>01</small><h3>Matcha</h3><p>Upgraded, smoother and greener.</p></div></a>
+  <a class="card rv" href="#menu" data-go="hot"><img src="img/hotchoc-flat.jpg" alt="Hot chocolate in pink cups"><div><small>02</small><h3>Hot chocolate</h3><p>Thick, heaped, in a pink cup.</p></div></a>
+  <a class="card rv" href="#menu" data-go="frostea"><img src="img/halloween.jpg" alt="Frosteas" style="object-position:50% 40%"><div><small>03</small><h3>Frosteas</h3><p>Cold, creamy and topped.</p></div></a>
+  <a class="card rv" href="#menu" data-go="cafe"><img src="img/pancake.jpg" alt="Pancake with ice cream and poured chocolate"><div><small>04</small><h3>Café &amp; bakes</h3><p>Cookies, pancakes and plates.</p></div></a>
+ </div>
+</div></section>
 
-<!-- MENU -->
-<section class="menu light" id="menu">
-  <div class="wrap">
-    <div class="sh rv"><div><div class="eyebrow">The menu card</div><h2 style="margin-top:18px">Pick a style, <em style="color:var(--dove)">read the card.</em></h2></div>
-      <p>Items below are taken from Teavaro's posts. The full list and prices will come from the team.</p></div>
-    <div class="tabs rv" role="tablist" id="tabs">
-      <button class="tab" role="tab" aria-selected="true" data-k="bubble">Bubble teas</button>
-      <button class="tab" role="tab" aria-selected="false" data-k="frostea">Frosteas</button>
-      <button class="tab" role="tab" aria-selected="false" data-k="cafe">Café &amp; bakes</button>
-    </div>
-    <div class="mgrid rv">
-      <div class="mphoto"><img id="mp" src="img/matcha-diya.jpg" alt=""></div>
-      <div><ul class="mlist" id="ml"></ul><p class="note">Sample menu from Instagram. Names, prices and availability to be confirmed with Teavaro.</p></div>
-    </div>
-  </div>
-</section>
+<section class="menu light" id="menu"><div class="wrap">
+ <div class="sh rv"><div><div class="eyebrow">The menu card</div><h2>Pick a style, <em>read the card.</em></h2></div><p>Names come from Teavaro's posts. Prices are samples. Tap any line to order it in the app.</p></div>
+ <div class="tabs rv" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-k="matcha">Matcha</button><button class="tab" role="tab" aria-selected="false" data-k="hot">Hot chocolate</button><button class="tab" role="tab" aria-selected="false" data-k="frostea">Frosteas</button><button class="tab" role="tab" aria-selected="false" data-k="cafe">Café &amp; bakes</button>
+ </div>
+ <div class="mgrid rv"><div class="mphoto"><img id="mp" src="img/matcha-trio.jpg" alt=""></div>
+  <div><ul class="mlist" id="ml"></ul><p class="note">Sample menu and prices. The real list will come from Teavaro.</p></div></div>
+</div></section>
 
-<!-- BUILDER -->
-<section class="build dark" id="build">
-  <div class="wrap">
-    <div class="sh rv"><div><div class="eyebrow">Compose your cup</div><h2 style="margin-top:18px">Three choices. <em>One slip.</em></h2></div>
-      <p>Choose a base, a style and a topping. We write it up as an order slip and send it to Teavaro's Instagram inbox.</p></div>
-    <div class="bgrid">
-      <div class="rv">
-        <div class="step"><h4><i>01</i> Tea base</h4><div class="opts" data-g="base">
-          <button class="opt" aria-pressed="true">Matcha</button><button class="opt" aria-pressed="false">Black tea</button><button class="opt" aria-pressed="false">Green tea</button><button class="opt" aria-pressed="false">Cocoa</button><button class="opt" aria-pressed="false">Iced coffee</button></div></div>
-        <div class="step"><h4><i>02</i> Style</h4><div class="opts" data-g="style">
-          <button class="opt" aria-pressed="true">Bubble tea</button><button class="opt" aria-pressed="false">Fusion tea</button><button class="opt" aria-pressed="false">Frostea</button></div></div>
-        <div class="step"><h4><i>03</i> Topping</h4><div class="opts" data-g="top">
-          <button class="opt" aria-pressed="true">Tapioca pearls</button><button class="opt" aria-pressed="false">Cookie crumb</button><button class="opt" aria-pressed="false">Whipped cream</button><button class="opt" aria-pressed="false">No topping</button></div></div>
-        <div class="step"><h4><i>04</i> Sweetness</h4><div class="opts" data-g="sweet">
-          <button class="opt" aria-pressed="false">Less</button><button class="opt" aria-pressed="true">Regular</button><button class="opt" aria-pressed="false">Extra</button></div></div>
-      </div>
-      <aside class="slip rv" aria-live="polite">
-        <div class="top"><img src="img/sticker.jpg" alt=""><div><b>TEAVARO</b><span>Order slip</span></div></div>
-        <div class="cup" id="cup"></div>
-        <dl>
-          <div><dt>Base</dt><dd id="s-base"></dd></div>
-          <div><dt>Style</dt><dd id="s-style"></dd></div>
-          <div><dt>Topping</dt><dd id="s-top"></dd></div>
-          <div><dt>Sweetness</dt><dd id="s-sweet"></dd></div>
-        </dl>
-        <a class="btn dark" id="send" href="https://ig.me/m/teavaroindia" target="_blank" rel="noopener">Send to Teavaro</a>
-        <small id="sm">Copies your slip, then opens their Instagram inbox.</small>
-      </aside>
-    </div>
-  </div>
-</section>
+<section class="app dark" id="app"><div class="wrap agrid">
+ <div class="rv"><div class="eyebrow">The Teavaro app</div><h2>Choose it. Pay it. <em>Collect it.</em></h2>
+  <p class="lead">Pick a drink, make it yours, pay in the app and walk past the queue. Your pickup code is ready when your order is.</p>
+  <div class="feats"><div><b>Order ahead</b><span>Choose your outlet and pickup time.</span></div><div><b>Make it yours</b><span>Size, sweetness, pearls, foam and more.</span></div><div><b>Live order status</b><span>Received, brewing, ready for pickup.</span></div><div><b>Earn Wings</b><span>Every order moves you up the tiers.</span></div></div>
+  <div class="cta"><a class="btn sun" href="app.html">Open the app</a><a class="btn line" href="counter.html">See the counter screen</a></div>
+ </div>
+ <div class="phonewrap rv"><span class="float a">Order ahead</span><div class="phone"><div class="scr"><iframe src="app.html?embed=1" title="Teavaro app preview" loading="lazy"></iframe></div></div><span class="float b">Earn Wings</span></div>
+</div></section>
 
-<!-- SEASON -->
-<section class="season dark">
-  <div class="wrap">
-    <div class="sh rv"><div><div class="eyebrow">From the season</div><h2 style="margin-top:18px">The pour <em>changes with the calendar.</em></h2></div>
-      <p>Festival and seasonal drinks from Teavaro's feed, from a Diwali matcha to Halloween frosteas.</p></div>
-    <div class="sgrid">
-      <div class="sc rv"><img src="img/matcha-diya.jpg" alt="Diwali matcha with pearls and marigolds"><div><small>Diwali</small><h3>Matcha, marigold &amp; pearls</h3></div></div>
-      <div class="sc rv"><img src="img/halloween.jpg" alt="Halloween frosteas with cookie ghosts"><div><small>Halloween</small><h3>Cookie-ghost frosteas</h3></div></div>
-    </div>
-  </div>
-</section>
+<section class="rewards light" id="rewards"><div class="wrap">
+ <div class="sh rv"><div><div class="eyebrow">Teavaro Wings</div><h2>The more you sip, <em>the higher you fly.</em></h2></div><p>Every order in the app earns Wings. Wings unlock free drinks and move you up three tiers. Rules shown here are samples.</p></div>
+ <div class="rgrid">
+  <div class="tc rv"><small>Tier one</small><h3>Sprout</h3><span class="n">Start here</span><ul><li>1 Wing for every ₹10</li><li>80 Wings welcome bonus</li><li>Free cookie at 100 Wings</li></ul></div>
+  <div class="tc m rv"><small>Tier two · 200 Wings</small><h3>Brew</h3><span class="n">For regulars</span><ul><li>Everything in Sprout</li><li>Free drink at 200 Wings</li><li>Birthday pour</li></ul></div>
+  <div class="tc g rv"><small>Tier three · 500 Wings</small><h3>Gold</h3><span class="n">For the loyal</span><ul><li>Everything in Brew</li><li>Double Wings Tuesdays</li><li>First look at new flavours</li></ul></div>
+ </div>
+ <div class="earn">
+  <div class="rv"><i>1</i><b>Order in the app</b><span>1 Wing for every ₹10.</span></div>
+  <div class="rv"><i>2</i><b>Come back often</b><span>Five orders in a month earn a 50 Wing bonus.</span></div>
+  <div class="rv"><i>3</i><b>Try the seasonal</b><span>Festival and winter drinks come first to members.</span></div>
+  <div class="rv"><i>4</i><b>Redeem at checkout</b><span>Apply a reward to your bag in one tap.</span></div>
+ </div>
+</div></section>
 
-<!-- CAFE -->
-<section class="cafe light" id="cafe">
-  <div class="wrap">
-    <div class="cgrid">
-      <div class="ctext rv"><div class="eyebrow">The café</div><h2>More than a cup, <em>a place to stay.</em></h2>
-        <p>Toasties and burgers on the table, a thick chocolate cookie on a pink plate, cocoa heaped with shaved chocolate. The tea is the reason to come, the table is the reason to stay.</p>
-        <a class="btn dark" href="#stores">Find a Teavaro</a></div>
-      <figure class="big rv"><img src="img/cafe-table.jpg" alt="Teavaro drinks with a toastie and burger on a café table"></figure>
-      <figure class="s1 rv"><img src="img/cookie.jpg" alt="Chocolate chip cookie on a pink plate"></figure>
-      <div class="row3"><figure class="rv"><img src="img/cocoa.jpg" alt="Hot chocolate topped with shaved chocolate in a pink cup"></figure><figure class="rv"><img src="img/iced-coffee.jpg" alt="Iced coffee on a terrazzo table"></figure></div>
-    </div>
-  </div>
-</section>
+<section class="hc light"><div class="wrap">
+ <div class="head rv"><div><div class="eyebrow">Hot chocolate season</div><h2>Winter, <em>poured thick.</em></h2></div><p>Twix and toffee, brownie sundaes, marshmallows and strawberry cream. Served in Teavaro's pink cups.</p></div>
+ <div class="mosaic">
+  <figure class="m1 rv"><img src="img/hotchoc-flat.jpg" alt="Hot chocolates in pink cups" style="object-position:50% 40%"><figcaption>The flight</figcaption></figure>
+  <figure class="m2 rv"><img src="img/twix.jpg" alt="Twix and toffee hot chocolate"><figcaption>Twix &amp; Toffee</figcaption></figure>
+  <figure class="m3 rv"><img src="img/sundae.jpg" alt="Brownie sundae hot chocolate"><figcaption>Brownie sundae</figcaption></figure>
+  <figure class="m4 rv"><img src="img/hotchoc-xmas.jpg" alt="Marshmallow hot chocolate"><figcaption>Marshmallow</figcaption></figure>
+  <figure class="m5 rv"><img src="img/cocoa.jpg" alt="Triple hot chocolate"><figcaption>Triple</figcaption></figure>
+  <figure class="m6 rv"><img src="img/strawberry.jpg" alt="Strawberries being poured" style="object-position:50% 40%"><figcaption>Strawberry season</figcaption></figure>
+ </div>
+</div></section>
 
-<!-- STORES -->
-<section class="loc light" id="stores">
-  <div class="wrap">
-    <div class="sh rv"><div><div class="eyebrow">Find a Teavaro</div><h2 style="margin-top:18px">Two cities, <em style="color:var(--dove)">more to come.</em></h2></div>
-      <p>Teavaro has launched in Bangalore and Noida. Outlet addresses and timings will be added here once confirmed.</p></div>
-    <div class="lgrid">
-      <div class="lc rv"><small>Now open</small><h3>Bangalore</h3><p>Launch story on Instagram. Address and hours to be confirmed.</p><a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">See the launch</a></div>
-      <div class="lc rv"><small>Now open</small><h3>Noida</h3><p>Launch story on Instagram. Address and hours to be confirmed.</p><a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">See the launch</a></div>
-      <div class="lc d rv"><small>Talk to us</small><h3>Ask in DM</h3><p>Questions about outlets, orders or events? The team answers on Instagram.</p><a href="https://ig.me/m/teavaroindia" target="_blank" rel="noopener">Message Teavaro</a></div>
-    </div>
-  </div>
-</section>
+<section class="feed light" id="feed"><div class="wrap">
+ <div class="fh rv"><div><div class="eyebrow">From the feed</div><h2>31,000 people <em>follow the pour.</em></h2></div><a class="btn out" href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">Follow @teavaroindia</a></div>
+ <div class="scrap rv">
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/halloween-table.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/cafe-table.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/cookie.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/pancake.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/matcha-diya.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/iced-coffee.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/choc-cookie.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/halloween.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/strawberry-hotchoc.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/twix.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/matcha-trio.jpg" alt="" loading="lazy"></a>
+  <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/toastie.jpg" alt="" loading="lazy"></a>
+ </div>
+</div></section>
 
-<!-- INSTAGRAM -->
-<section class="insta light">
-  <div class="wrap">
-    <div class="ihead rv"><div><div class="eyebrow">On Instagram</div><h2 style="margin-top:18px">31,000 people <em>follow the pour.</em></h2></div>
-      <a class="btn out" href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">@teavaroindia</a></div>
-    <div class="irow rv">
-      <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/matcha-diya.jpg" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/cookie.jpg" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/halloween.jpg" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/cafe-table.jpg" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/iced-coffee.jpg" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener"><img src="img/cocoa.jpg" alt="" loading="lazy"></a>
-    </div>
-  </div>
-</section>
+<section class="loc light" id="stores"><div class="wrap">
+ <div class="sh rv"><div><div class="eyebrow">Find a Teavaro</div><h2>Two cities, <em>more to come.</em></h2></div><p>Teavaro has launched in Bangalore and Noida. Outlet addresses and timings will be added once confirmed.</p></div>
+ <div class="lgrid">
+  <div class="lc rv"><small>Now open</small><h3>Bangalore</h3><p>Launch story on Instagram. Address and hours to be confirmed.</p><a href="app.html">Order ahead here</a></div>
+  <div class="lc rv"><small>Now open</small><h3>Noida</h3><p>Launch story on Instagram. Address and hours to be confirmed.</p><a href="app.html">Order ahead here</a></div>
+  <div class="lc d rv"><small>Follow along</small><h3>On Instagram</h3><p>Launches, new flavours and seasonal pours, first on @teavaroindia.</p><a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">Open Instagram</a></div>
+ </div>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><div class="fbrand"><img src="img/sticker.jpg" alt=""><b>TEAVARO</b></div><p style="max-width:22em">Global Brewhouse. Bubble teas, fusion teas and frosteas.</p></div>
-      <div><h5>Explore</h5><a href="#collection">Collection</a><a href="#menu">Menu</a><a href="#build">Compose your cup</a><a href="#cafe">Café</a></div>
-      <div><h5>Visit</h5><a href="#stores">Bangalore</a><a href="#stores">Noida</a></div>
-      <div><h5>Follow</h5><a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">Instagram</a><a href="https://linktr.ee/teavaro" target="_blank" rel="noopener">Linktree</a><a href="https://ig.me/m/teavaroindia" target="_blank" rel="noopener">Message us</a></div>
-    </div>
-    <div class="mark" aria-hidden="true">TEAVARO</div>
-    <div class="legal"><span>© Teavaro Global Brewhouse. Photographs from @teavaroindia.</span><span>Concept website by <b>Kavimir</b>. Not the official site.</span></div>
-  </div>
-</footer>
-
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><div class="fbrand"><img src="img/sticker.jpg" alt=""><b>TEAVARO</b></div><p style="max-width:22em">Global Brewhouse. Bubble teas, hot chocolate and frosteas.</p></div>
+  <div><h5>Explore</h5><a href="#collection">Collection</a><a href="#menu">Menu</a><a href="#rewards">Rewards</a><a href="#feed">Feed</a></div>
+  <div><h5>The app</h5><a href="app.html">Order ahead</a><a href="counter.html">Counter screen</a></div>
+  <div><h5>Follow</h5><a href="https://www.instagram.com/teavaroindia/" target="_blank" rel="noopener">Instagram</a><a href="https://linktr.ee/teavaro" target="_blank" rel="noopener">Linktree</a></div>
+ </div>
+ <div class="mark" aria-hidden="true">TEAVARO</div>
+ <div class="legal"><span>© Teavaro Global Brewhouse. Photographs from @teavaroindia.</span><span>Concept website and app by <b>Kavimir</b>. Not the official site.</span></div>
+</div></footer>
 <script>
 document.documentElement.classList.add('js');
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),3500);
-// mobile drawer
 const bg=document.getElementById('burger'),dr=document.getElementById('drawer');
 bg.onclick=()=>{const o=dr.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 dr.querySelectorAll('a').forEach(a=>a.onclick=()=>{dr.classList.remove('open');bg.setAttribute('aria-expanded',false)});
-// menu
 const M={
- bubble:{img:'img/matcha-diya.jpg',pos:'50% 60%',items:[
-  ['Matcha with pearls','Layered matcha and milk with tapioca pearls, finished with a golden top and petals.','Seasonal'],
-  ['Classic milk tea','Brewed black tea and milk with pearls. A sample entry for the full range.','Sample'],
-  ['Fruit tea','Light fruit tea over ice with a choice of toppings. A sample entry.','Sample']]},
- frostea:{img:'img/halloween.jpg',pos:'50% 40%',items:[
-  ['Cookie-ghost frostea','Thick chocolate frostea with whipped cream and a cookie ghost on top.','Seasonal'],
-  ['Orange frostea','Bright orange frostea with whipped cream, cookie and pearls.','Seasonal'],
-  ['Signature frostea','Cold, blended and topped to order. A sample entry for the regular list.','Sample']]},
- cafe:{img:'img/cookie.jpg',pos:'50% 50%',items:[
-  ['Chocolate chip cookie','A thick cookie with melted chocolate, served on a pink plate.','Bakes'],
-  ['Hot chocolate','Cocoa in a pink cup, heaped with shaved chocolate.','Hot'],
-  ['Iced coffee','Coffee over ice, served in a glass.','Cold'],
-  ['Toasties &amp; burgers','Grilled sandwiches and burgers from the café table.','Plates']]}
+ matcha:{img:'matcha-trio.jpg',pos:'50% 50%',items:[['Mango Matcha',289,'mango-matcha.jpg','Matcha over mango with black pearls.','Upgraded'],['Strawberry Matcha',299,'strawberry-matcha.jpg','Matcha over strawberry milk with dark pearls.','Upgraded'],['Lavender Matcha',299,'lavender-matcha.jpg','Matcha over a lavender cloud with pearls.','Upgraded']]},
+ hot:{img:'hotchoc-flat.jpg',pos:'50% 40%',items:[['Triple Hot Chocolate',329,'cocoa.jpg','Three chocolates, heaped with shavings.','New'],['Twix &amp; Toffee Hot Chocolate',349,'twix.jpg','Toffee, biscuit crumb and cream.','Winter'],['Brownie Sundae Hot Chocolate',369,'sundae.jpg','Whipped cream, brownie and a chocolate pour.','Winter'],['Marshmallow Hot Chocolate',299,'hotchoc-xmas.jpg','The classic, with a pink marshmallow.',''],['Strawberry Hot Chocolate',339,'strawberry-hotchoc.jpg','Pink, creamy, with strawberry pieces.','Seasonal']]},
+ frostea:{img:'halloween.jpg',pos:'50% 40%',items:[['Cookie Ghost Frostea',349,'frostea-ghost.jpg','Chocolate frostea with cream and a cookie ghost.','Seasonal'],['Orange Ghost Frostea',329,'frostea-orange.jpg','Bright orange frostea with cream and cookie.','Seasonal']]},
+ cafe:{img:'halloween-table.jpg',pos:'50% 50%',items:[['Chocolate Chip Cookie',149,'cookie.jpg','A thick cookie with melted chocolate.',''],['Double Chocolate Cookie',159,'choc-cookie.jpg','A dark cookie with a ghostly face.','Seasonal'],['Choco-pour Pancake',289,'pancake.jpg','Warm pancake, ice cream, poured chocolate.',''],['Iced Coffee',219,'iced-coffee.jpg','Coffee over ice, served in a glass.',''],['Grilled Toastie',249,'toastie.jpg','A grilled sandwich from the café table.','']]}
 };
 const ml=document.getElementById('ml'),mp=document.getElementById('mp');
-function show(k){const m=M[k];mp.src=m.img;mp.style.objectPosition=m.pos;
- ml.innerHTML=m.items.map(i=>`<li><h3>${i[0]}</h3><span class="tag">${i[2]}</span><p>${i[1]}</p></li>`).join('');
+function show(k){const m=M[k];mp.src='img/'+m.img;mp.style.objectPosition=m.pos;
+ ml.innerHTML=m.items.map(i=>`<li onclick="location.href='app.html'"><div class="th"><img src="img/${i[2]}" alt=""></div><h3>${i[0]}</h3><span class="pr">₹${i[1]}</span><p>${i[3]}</p><span class="tg">${i[4]}</span></li>`).join('');
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k))}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.k));
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.go)));
-show('bubble');
-// builder
-const sel={base:'Matcha',style:'Bubble tea',top:'Tapioca pearls',sweet:'Regular'};
-const cup=document.getElementById('cup');
-function draw(){
- for(const k in sel)document.getElementById('s-'+k).textContent=sel[k];
- const t=sel.top==='No topping'?'':` with <em>${sel.top.toLowerCase()}</em>`;
- cup.innerHTML=`${sel.base} <em>${sel.style.toLowerCase()}</em>${t}`;
-}
-document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
- const b=e.target.closest('.opt');if(!b)return;
- g.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
- sel[g.dataset.g]=b.textContent;draw()}));
-draw();
-document.getElementById('send').addEventListener('click',()=>{
- const t=`Hi Teavaro! I'd like a ${sel.base} ${sel.style.toLowerCase()}${sel.top==='No topping'?'':' with '+sel.top.toLowerCase()}, ${sel.sweet.toLowerCase()} sweetness.`;
- if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
- document.getElementById('sm').textContent='Copied. Paste it into the chat that just opened.';
-});
+show('matcha');
 </script>
 </body>
 </html>

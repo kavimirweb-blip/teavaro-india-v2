@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teavaro Counter | Orders</title><link rel="icon" href="img/sticker.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1912;--forest:#17281D;--cream:#F4ECDC;--sun:#F2B705;--dove:#E0457B;--serif:'Fraunces',serif;--sans:'Manrope',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--sans);background:var(--ink);color:var(--cream);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid rgba(244,236,220,.14)}
+header div{display:flex;align-items:center;gap:14px}header img{width:46px;height:46px;border-radius:50%}header b{font-family:var(--serif);font-weight:400;font-size:1.4rem;letter-spacing:.16em}header span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);font-weight:800}
+main{padding:28px 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.col h2{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--sun);margin-bottom:14px;display:flex;justify-content:space-between}
+.card{background:var(--forest);border-radius:20px;padding:20px;margin-bottom:14px;border:1px solid rgba(244,236,220,.1)}
+.card .c{font-family:var(--serif);font-size:2.4rem;color:var(--sun);letter-spacing:.1em;font-weight:300;line-height:1}
+.card small{display:block;color:rgba(244,236,220,.6);font-size:.74rem;margin:4px 0 12px}
+.card li{list-style:none;font-size:.92rem;padding:3px 0}.card li span{color:rgba(244,236,220,.55);font-size:.78rem}
+.card button{margin-top:14px;width:100%;padding:13px;border-radius:99px;background:var(--sun);color:var(--ink);font:800 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer}
+.empty{color:rgba(244,236,220,.4);font-size:.86rem;border:1px dashed rgba(244,236,220,.2);border-radius:20px;padding:22px}
+.note{padding:0 32px 30px;color:rgba(244,236,220,.55);font-size:.78rem}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:20px}header{padding:18px 20px}}
+</style></head><body>
+<header><div><img src="img/sticker.jpg" alt=""><div style="display:block"><b>TEAVARO</b><br><span>Counter screen</span></div></div><span id="n"></span></header>
+<main id="m"></main>
+<p class="note">Concept screen for Teavaro staff. It reads orders placed in the Teavaro app on this same browser. Press the button on a card to move it along, and the customer's app updates.</p>
+<script>
+const OK='tv_orders',N={'mango':'Mango Matcha','strawm':'Strawberry Matcha','lav':'Lavender Matcha','triple':'Triple Hot Chocolate','twix':'Twix & Toffee Hot Chocolate','brownie':'Brownie Sundae Hot Chocolate','mallow':'Marshmallow Hot Chocolate','strawhc':'Strawberry Hot Chocolate','ghost':'Cookie Ghost Frostea','orange':'Orange Ghost Frostea','cookie':'Chocolate Chip Cookie','dcookie':'Double Chocolate Cookie','pancake':'Choco-pour Pancake','icedc':'Iced Coffee','toastie':'Grilled Toastie'};
+const O={blr:'Bangalore',noi:'Noida'};
+const get=()=>JSON.parse(localStorage.getItem(OK)||'[]');
+const st=o=>{if(o.manual)return o.status;const s=(Date.now()-o.created)/1000;return s<8?0:s<22?1:2};
+function draw(){
+ const a=get(),cols=[['New',0,'Start brewing'],['Brewing',1,'Mark ready'],['Ready',2,'']];
+ document.getElementById('n').textContent=a.length+' orders today';
+ document.getElementById('m').innerHTML=cols.map(([t,s,b])=>{const l=a.filter(o=>st(o)===s).reverse();
+  return `<div class="col"><h2>${t}<span>${l.length}</span></h2>${l.length?l.map(o=>`<div class="card"><div class="c">${o.code}</div><small>${o.name} · ${O[o.outlet]} · ${o.when||'ASAP'}</small><ul>${o.items.map(i=>`<li>${i.q}× ${N[i.id]} <span>${i.size?'Large · ':''}${(i.add||[]).join(', ')}</span></li>`).join('')}</ul>${b?`<button data-id="${o.id}" data-s="${s+1}">${b}</button>`:''}</div>`).join(''):'<div class="empty">Nothing here</div>'}</div>`}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const a=get();const o=a.find(x=>x.id===b.dataset.id);o.manual=true;o.status=+b.dataset.s;localStorage.setItem(OK,JSON.stringify(a));draw()});
+draw();setInterval(draw,1500);
+</script></body></html>
